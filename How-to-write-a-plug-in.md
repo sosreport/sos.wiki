@@ -2,7 +2,7 @@
 Plugins live in the sos.plugins package. This is the first place that a proper python package exists on the python path (e.g. ./sos/plugins)
 
 ## The bare minimum
-Essentially you need to create a class that inherits from `Plugin` and at least one of the provided tagging superclasses. Currently there is only one tagging superclass, RedHatPlugin.
+Essentially you need to create a class that inherits from `Plugin` and at least one of the provided tagging superclasses. Currently there is only one tagging superclass, `RedHatPlugin`.
 
 ```python
 from sos.plugins import Plugin, RedHatPlugin
