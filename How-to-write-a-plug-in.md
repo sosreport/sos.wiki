@@ -2,12 +2,12 @@
 Plugins live in the sos.plugins package. This is the first place that a proper python package exists on the python path (e.g. ./sos/plugins)
 
 ## The bare minimum
-Essentially you need to create a class that inherits from one of the provided superclasses. Currently there is only one, RedHatPlugin.
+Essentially you need to create a class that inherits from `Plugin` and at least one of the provided tagging superclasses. Currently there is only one tagging superclass, RedHatPlugin.
 
 ```python
-from sos.plugins import RedHatPlugin
+from sos.plugins import Plugin, RedHatPlugin
 
-class MyPlugin(RedHatPlugin):
+class MyPlugin(Plugin, RedHatPlugin):
     pass
 ```
 
@@ -15,9 +15,9 @@ class MyPlugin(RedHatPlugin):
 In order for a plugin to actually do any work one of the hook methods must be defined. The `setup` hook is called during normal collection on every enabled plugin.
 
 ```python
-from sos.plugins import RedHatPlugin
+from sos.plugins import Plugin, RedHatPlugin
 
-class CopyTest(RedHatPlugin):
+class CopyTest(Plugin, RedHatPlugin):
     """This plugin copies some stuff"""
 
     def setup(self):
@@ -34,9 +34,9 @@ The above will copy the two files specified in the `addCopySpecs` method to the 
 If you wish to collect the output of a program as part of your collection process then you only need to call the `collectExtOutput` method.
 
 ```python
-from sos.plugins import RedHatPlugin
+from sos.plugins import Plugin, RedHatPlugin
 
-class CopyTest(RedHatPlugin):
+class CopyTest(Plugin, RedHatPlugin):
     """This plugin copies some stuff"""
 
     def setup(self):
@@ -49,10 +49,10 @@ class CopyTest(RedHatPlugin):
 You can inform sosreport that your plugin should not be run unless certain conditions are met. In order to do this define a `checkenabled` method.
 
 ```python
-from sos.plugins import RedHatPlugin
+from sos.plugins import Plugin, RedHatPlugin
 from os.path import exists
 
-class DepTest(RedHatPlugin):
+class DepTest(Plugin, RedHatPlugin):
     """This plugin depends on something"""
 
     def checkenabled(self):
