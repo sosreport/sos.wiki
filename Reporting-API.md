@@ -51,3 +51,23 @@ block_two = Block("more text")
 
 my_section = Section(name="My Section", content=[block_one, block_two])
 ```
+
+Currently reports are HTML only and it is useful to provide links from items at the top of the report to the relevant sections below. To accomplish this each reporting object should provide a name and href attribute to house the necessary bits of information to provide links in final formats that support linking.
+
+```python
+from sos.reporting import List
+
+my_list = List(name="Largest files")
+my_list.add("some file", href="../some_file.txt")
+```
+
+The above might render into something that looks like the following:
+
+```html
+<h3>Largest files</h3>
+<ul>
+  <li>
+    <a href="../some_file.txt">some file</a>
+  </li>
+</ul>
+```
