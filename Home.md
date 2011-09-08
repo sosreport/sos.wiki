@@ -1,1 +1,1 @@
-Welcome to the sosreport wiki!
+Welcome to the sosreport wiki! There isn't much here yet, but we do have a really short page on [[How to Write a Plugin]].
