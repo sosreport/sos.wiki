@@ -41,7 +41,7 @@ class CopyTest(Plugin, RedHatPlugin):
 
     def setup(self):
         self.collectExtOutput("/path/to/bin -v")
-        self.collectExtOutput('/path/to/bin | /path/to/another/bin | grep -v "stuff I want to omit")
+        self.collectExtOutput('/path/to/bin | /path/to/another/bin | grep -v "stuff I want to omit"')
 ```
 
 ## Dependencies
