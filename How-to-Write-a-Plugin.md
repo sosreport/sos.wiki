@@ -44,6 +44,8 @@ class CopyTest(Plugin, RedHatPlugin):
         self.collectExtOutput('/path/to/bin | /path/to/another/bin | grep -v "stuff I want to omit"')
 ```
 
+The `collectExtOutput` method will execute it's argument via the shell. The output of the command will be added to the report archive under `sos_commands/plugin_name/mangled_command_name`. Additionally, the command will be added to the report index automatically.
+
 ## Dependencies
 
 You can inform sosreport that your plugin should not be run unless certain conditions are met. In order to do this define a `checkenabled` method.
