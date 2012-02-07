@@ -66,3 +66,18 @@ class DepTest(Plugin, RedHatPlugin):
             "/path/to/something/else",
         ])
 ```
+
+## Run as a Regular User
+
+Most plugins require super user access to perform their tasks. However, certain plugins may not have this requirement. If your plugin does not need root access then you can set a class-level variable `requires_root` to `False`.
+
+```python
+from sos.plugins import Plugin, IndependentPlugin
+
+class MyPlugin(Plugin, IndependentPlugin):
+
+    requires_root = False
+
+    def setup(self):
+        pass
+```
