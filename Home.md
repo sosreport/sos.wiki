@@ -1,8 +1,12 @@
 ## For Users
 
+To get a full listing of options for sosreport run the following:
 `sosreport -h`
 
+To get a full listing of available plugins and their options run the following:
 `sosreport -l`
+
+Most plugins require superuser access, so be aware of that.
 
 ## For Developers
 
