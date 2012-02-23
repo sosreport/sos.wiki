@@ -1,1 +1,11 @@
-Welcome to the sosreport wiki! There isn't much here yet, but we do have a really short page on [[How to Write a Plugin]].
+## For Users
+
+`sosreport -h`
+
+`sosreport -l`
+
+## For Developers
+
+[[How to Write a Plugin]]
+
+[[How to Write a Policy]]
