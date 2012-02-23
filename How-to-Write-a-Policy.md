@@ -80,3 +80,44 @@ class DebianPackageManager(PackageManager):
             self._debs = self._get_deb_list()
         return self._debs
 ```
+
+The default PackageManager class should work if you lack a real package manager on the system.
+
+```python
+
+class PackageManager(object):
+
+    def allPkgsByName(self, name):
+        """
+        Return a list of packages that match name.
+        """
+        return fnmatch.filter(self.allPkgs().keys(), name)
+
+    def allPkgsByNameRegex(self, regex_name, flags=None):
+        """
+        Return a list of packages that match regex_name.
+        """
+        reg = re.compile(regex_name, flags)
+        return [pkg for pkg in self.allPkgs().keys() if reg.match(pkg)]
+
+    def pkgByName(self, name):
+        """
+        Return a single package that matches name.
+        """
+        try:
+            self.AllPkgsByName(name)[-1]
+        except Exception:
+            return None
+
+    def allPkgs(self):
+        """
+        Return a list of all packages.
+        """
+        return []
+
+    def pkgNVRA(self, pkg):
+        fields = pkg.split("-")
+        version, release, arch = fields[-3:]
+        name = "-".join(fields[:-3])
+        return (name, version, release, arch)
+```
