@@ -48,6 +48,35 @@ def validatePlugin(self, plugin_class)
 
 The `validatePlugin()` method is called once for each plugin that is dynamically loaded by Sosreport to determine it's fitness to run on the determined distribution. This is usually done by checking the Superclass of the plugin. It is expected for plugins to tell Sosreport which distribution(s) that they support by Tagging themselves with the proper superclasses. You should only override this method if you need to do something more complex than checking the plugin's class hierarchy.
 
-### Linux Policies
+## Linux Policies
 
 Be aware that if you wish to add a policy for a Linux-based operating system that you may want to start with the `LinuxPolicy` superclass. This policy contains many helpful implementations that should save you a lot of work.
+
+## Package Managers
+
+If the platform has a package manager then you will need to implement a `PackageManager` class that plugins can interact with. Generally all you must do is define how to get the full list of packages:
+
+```python
+from sos.policies import PackageManager
+from sos.utilities import shell_out
+
+class DebianPackageManager(PackageManager):
+
+    def _get_deb_list(self):
+        pkg_list = shell_out(["dpkg-query",
+            "-W",
+            "-f=",
+        "'${Package}|${Version}\\n' \*"]).splitlines()
+        self._debs = {}
+        for pkg in pkg_list:
+            name, version = pkg.split("|")
+            self._debs[name] = {
+                    'name': name,
+                    'version': version
+                    }
+
+    def allPkgs(self):
+        if not self._debs:
+            self._debs = self._get_deb_list()
+        return self._debs
+```
