@@ -13,20 +13,17 @@ from sos.plugins import MyPluginSuperClass
 class MyPolicy(Policy):
 
     distro = "My Distribution"
+    valid_subclasses = [MyPluginSuperClass]
 
     @classmethod
     def check(class_):
         return os.path.isfile('/path/to/my/distribution/identity')
 
-    def validatePlugin(self, plugin_class):
-        return issubclass(plugin_class, MyPluginSuperClass)
 ```
 
 The `distro` class variable is used as a substitution for the preamble message before Sosreport collection runs. It will be used to help notify the user what distribution that Sosreport thinks that it is operating on before a collection ensues (as long as the user isn't running in `-batch` mode).
 
 The `check()` method is called once per Policy subclass and is responsible for letting Sosreport know if it thinks that the underlying platform is the distribution it understands. The check made by this method should be designed to be mutually exclusive with every other Policy subclass as the first check that returns True wins.
-
-The `validatePlugin()` method is called once for each plugin that is dynamically loaded by Sosreport to determine it's fitness to run on the determined distribution. This is usually done by checking the Superclass of the plugin. It is expected for plugins to tell Sosreport which distribution(s) that they support by Tagging themselves with the proper superclasses.
 
 ## Extras
 
@@ -43,3 +40,14 @@ def getPreferredArchive(self)
 ```
 
 This method is responsible for returning a subclass of the type Archive. There are two provided in `sos.utilities`, `TarFileArchive` and `ZipFileArchive`. The default is `TarFileArchive`.
+
+
+```python
+def validatePlugin(self, plugin_class)
+```
+
+The `validatePlugin()` method is called once for each plugin that is dynamically loaded by Sosreport to determine it's fitness to run on the determined distribution. This is usually done by checking the Superclass of the plugin. It is expected for plugins to tell Sosreport which distribution(s) that they support by Tagging themselves with the proper superclasses. You should only override this method if you need to do something more complex than checking the plugin's class hierarchy.
+
+### Linux Policies
+
+Be aware that if you wish to add a policy for a Linux-based operating system that you may want to start with the `LinuxPolicy` superclass. This policy contains many helpful implementations that should save you a lot of work.
