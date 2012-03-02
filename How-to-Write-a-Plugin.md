@@ -56,8 +56,8 @@ from sos.plugins import Plugin, RedHatPlugin
 class DepTest(Plugin, RedHatPlugin):
     """This plugin depends on a file or package"""
 
-    files = ('/path/to/file/I/need')
-    packages = ('nameOfPackageINeed')
+    files = ('/path/to/file/I/need',)
+    packages = ('nameOfPackageINeed',)
 
     def setup(self):
         self.addCopySpecs([
@@ -65,6 +65,8 @@ class DepTest(Plugin, RedHatPlugin):
             "/path/to/something/else",
         ])
 ```
+
+**Note**: if you use a tuple for `files` or `packages` be sure that you place the trailing comma in the case of a 1-tuple. `('some string')` does *not* create a 1-tuple, but `('some string',)` does.
 
 Be aware that if *any* of the files or packages are found then the plugin will attempt to run. If you need to ensure that multiple files are in place or multiple packages are in place then you will want to implement your own `checkenabled` method.
 
