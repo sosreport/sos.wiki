@@ -66,16 +66,17 @@ class DepTest(Plugin, RedHatPlugin):
         ])
 ```
 
-But sometimes you need to do something more complex, in which case you can implement your own `checkenabled` method.
+Be aware that if *any* of the files or packages are found then the plugin will attempt to run. If you need to ensure that multiple files are in place or multiple packages are in place then you will want to implement your own `checkenabled` method.
 
 ```python
 from sos.plugins import Plugin, RedHatPlugin
+from os.path import exists
 
 class DepTest(Plugin, RedHatPlugin):
     """This plugin depends on something"""
 
     def checkenabled(self):
-        # custom code to check if we should run
+        return exists('/path/to/thing/i/need') and exists('/path/to/other/thing/i/need')
 
     def setup(self):
         self.addCopySpecs([
