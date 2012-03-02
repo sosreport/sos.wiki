@@ -48,17 +48,34 @@ The `collectExtOutput` method will execute it's argument via the shell. The outp
 
 ## Dependencies
 
-You can inform sosreport that your plugin should not be run unless certain conditions are met. In order to do this define a `checkenabled` method.
+You can inform sosreport that your plugin should not be run unless certain conditions are met. In order to do this define a `checkenabled` method. Sosreport provides default behavior for this method if all you want to do is check for files on the system or for installed packages.
 
 ```python
 from sos.plugins import Plugin, RedHatPlugin
-from os.path import exists
+
+class DepTest(Plugin, RedHatPlugin):
+    """This plugin depends on a file or package"""
+
+    files = ('/path/to/file/I/need')
+    packages = ('nameOfPackageINeed')
+
+    def setup(self):
+        self.addCopySpecs([
+            "/path/to/something",
+            "/path/to/something/else",
+        ])
+```
+
+But sometimes you need to do something more complex, in which case you can implement your own `checkenabled` method.
+
+```python
+from sos.plugins import Plugin, RedHatPlugin
 
 class DepTest(Plugin, RedHatPlugin):
     """This plugin depends on something"""
 
     def checkenabled(self):
-        return exists("/path/to/file/that/we/need")
+        # custom code to check if we should run
 
     def setup(self):
         self.addCopySpecs([
