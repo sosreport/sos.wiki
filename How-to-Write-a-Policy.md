@@ -60,25 +60,25 @@ If the platform has a package manager then you will need to implement a `Package
 from sos.policies import PackageManager
 from sos.utilities import shell_out
 
-class DebianPackageManager(PackageManager):
+class RHELPackageManager(PackageManager):
 
-    def _get_deb_list(self):
-        pkg_list = shell_out(["dpkg-query",
-            "-W",
-            "-f=",
-        "'${Package}|${Version}\\n' \*"]).splitlines()
-        self._debs = {}
+    _rpms = None
+
+    def _get_rpm_list(self):
+        cmd = 'rpm -qa --queryformat "%{NAME}|%{VERSION}\\n"'
+        pkg_list = shell_out(cmd).splitlines()
+        self._rpms = {}
         for pkg in pkg_list:
             name, version = pkg.split("|")
-            self._debs[name] = {
+            self._rpms[name] = {
                     'name': name,
                     'version': version
                     }
 
     def allPkgs(self):
-        if not self._debs:
-            self._debs = self._get_deb_list()
-        return self._debs
+        if not self._rpms:
+            self._rpms = self._get_rpm_list()
+        return self._rpms
 ```
 
 The default PackageManager class should work if you lack a real package manager on the system.
