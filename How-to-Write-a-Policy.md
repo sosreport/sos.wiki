@@ -54,31 +54,31 @@ Be aware that if you wish to add a policy for a Linux-based operating system tha
 
 ## Package Managers
 
-If the platform has a package manager then you will need to implement a `PackageManager` class that plugins can interact with. Generally all you must do is define how to get the full list of packages:
+Generally, any platform with a package manager can be supported simply by using the `PackageManager` superclass and providing a string that defines how to get a full listing of packages on the system in the following format:
+
+```package name|major.minor.bugfix version\n```
+
+Here is an example from the RedHatPolicy:
+
+```python
+self.package_manager = PackageManager('rpm -qa --queryformat "%{NAME}|%{VERSION}\\n"')
+```
+
+If the above doesn't work for you then you will need to implement a `PackageManager` class that plugins can interact with. Generally all you must do is define how to get the full list of packages:
 
 ```python
 from sos.policies import PackageManager
-from sos.utilities import shell_out
 
-class RHELPackageManager(PackageManager):
-
-    _rpms = None
-
-    def _get_rpm_list(self):
-        cmd = 'rpm -qa --queryformat "%{NAME}|%{VERSION}\\n"'
-        pkg_list = shell_out(cmd).splitlines()
-        self._rpms = {}
-        for pkg in pkg_list:
-            name, version = pkg.split("|")
-            self._rpms[name] = {
-                    'name': name,
-                    'version': version
-                    }
+class MyPackageManager(PackageManager):
 
     def allPkgs(self):
-        if not self._rpms:
-            self._rpms = self._get_rpm_list()
-        return self._rpms
+        return {
+            'package_name': {
+                'name': 'package_name',
+                'version': ('1', '0', '0'), # version 1.0.0
+                # so on and so on...
+            }
+        }
 ```
 
 The default PackageManager class should work if you lack a real package manager on the system.
