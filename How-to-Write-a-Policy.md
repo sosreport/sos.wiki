@@ -5,6 +5,7 @@ A policy is a bit of code that Sosreport delegates to to make decisions about ho
 Sosreport loads policies dynamically in the same way that it loads plugins. All policies live in `$SOSROOT/policies/` and are plain python source files. The name of the python source file does not matter, but it makes the most sense to name them after the distribution that they support. Inside the file there must be at least one class that subclasses the `Policy` superclass and implements a few methods.
 
 The class below represents the minimum set of things that a policy is required to do to be useful to Sosreport.
+
 ```python
 import os
 from sos.policies import Policy
@@ -18,7 +19,6 @@ class MyPolicy(Policy):
     @classmethod
     def check(class_):
         return os.path.isfile('/path/to/my/distribution/identity')
-
 ```
 
 The `distro` class variable is used as a substitution for the preamble message before Sosreport collection runs. It will be used to help notify the user what distribution that Sosreport thinks that it is operating on before a collection ensues (as long as the user isn't running in `-batch` mode).
@@ -56,7 +56,7 @@ Be aware that if you wish to add a policy for a Linux-based operating system tha
 
 Generally, any platform with a package manager can be supported simply by using the `PackageManager` superclass and providing a string that defines how to get a full listing of packages on the system in the following format:
 
-```package name|major.minor.bugfix version\n```
+`package name|major.minor.bugfix version\n`
 
 Here is an example from the RedHatPolicy:
 
