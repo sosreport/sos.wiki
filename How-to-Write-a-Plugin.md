@@ -101,3 +101,68 @@ class MyPlugin(Plugin, IndependentPlugin):
     def setup(self):
         pass
 ```
+
+### Cross Platform Plugins
+
+If your plugin needs to run on multiple platforms you can do that a couple ways. If the rules for collection are the same on every platform (like for say JBOSS) then subclassing `IndependentPlugin` is all you really need to do:
+
+```python
+from sos.plugins import Plugin, IndependentPlugin
+
+class MyPlugin(Plugin, IndependentPlugin):
+
+    def setup(self):
+        pass # do stuff
+```
+
+However, if you need to do different things on different platforms you need to define one plugin per platform, like so:
+
+```python
+from sos.plugins import Plugin, RedHatPlugin, DebianPlugin
+
+class MyRedHatPlugin(Plugin, RedHatPlugin):
+
+    name = "myplugin"
+
+    def setup(self):
+       pass # do red hat specific stuff
+
+
+class MyDebianPlugin(Plugin, DebianPlugin):
+  
+    name = "myplugin"
+
+    def setup(self):
+        pass # do debian specific stuff
+```
+
+Notice how both plugins have a class-level `name` attribute. This should be the same for all platform-specific implementations of your plugin. The name attribute determines the name presented to the user for plugin selection as well as option definition. 
+
+In some cases you may wish to share certain bits between platform-specific plugins, in this case you can make a common shared superclass:
+
+```python
+from sos.plugins import Plugin, RedHatPlugin, DebianPlugin
+
+class MyPlugin(Plugin):
+
+    name = "myplugin"
+
+    def setup(self):
+        pass # do common things here
+
+
+class MyRedHatPlugin(MyPlugin, RedHatPlugin):
+
+    def setup(self):
+       super(MyRedHatPlugin, self).setup()
+       pass # do red hat specific stuff
+
+
+class MyDebianPlugin(MyPlugin, DebianPlugin):
+
+    def setup(self):
+        super(MyDebianPlugin, self).setup()
+        pass # do debian specific stuff
+```
+
+Note how the *leaf* classes are still the only ones that subclass things like `RedHatPlugin` and `DebianPlugin`. This ensures that your shared plugin class does not get run as a plugin on its own.
