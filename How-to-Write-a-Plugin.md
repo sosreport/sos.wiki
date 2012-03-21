@@ -102,7 +102,7 @@ class MyPlugin(Plugin, IndependentPlugin):
         pass
 ```
 
-### Cross Platform Plugins
+## Cross Platform Plugins
 
 If your plugin needs to run on multiple platforms you can do that a couple ways. If the rules for collection are the same on every platform (like for say JBOSS) then subclassing `IndependentPlugin` is all you really need to do:
 
