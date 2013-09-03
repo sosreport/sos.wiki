@@ -13,3 +13,8 @@ Most plugins require superuser access, so be aware of that.
 [[How to Write a Plugin]] (Writing a plugin for AS7? Be sure to check out [[AS7Mixin]] as well!)
 
 [[How to Write a Policy]]
+
+## Stay in touch
+
+Our mailing list: http://www.redhat.com/mailman/listinfo/sos-devel
+Also IRC: irc.freenode.net/#sosreport
