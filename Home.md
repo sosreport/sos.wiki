@@ -16,5 +16,5 @@ Most plugins require superuser access, so be aware of that.
 
 ## Stay in touch
 
-Our mailing list: http://www.redhat.com/mailman/listinfo/sos-devel
-Also IRC: irc.freenode.net/#sosreport
++ Our mailing list: http://www.redhat.com/mailman/listinfo/sos-devel
++ Also IRC: irc.freenode.net/#sosreport
