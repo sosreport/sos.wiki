@@ -9,6 +9,7 @@ WIP
 + All pull requests should be against **master** branch
 + All unit tests must pass before the pull request is accepted.
 + All commits **must** be accompanied by a `Signed-off-by: Firstname Lastname <email@address.com>`
++ Make sure you are following [pep8 style guidelines](http://www.python.org/dev/peps/pep-0008/)
 
 ### Optional but very helpful
 
