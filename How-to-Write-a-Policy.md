@@ -36,24 +36,25 @@ def is_root(self)
 This method is responsible for determining if the process owner is a superuser. The default checks the user's uid (on unix). This method must be override for systems where os.getuid is not sufficient.
 
 ```python
-def getPreferredArchive(self)
+def get_preferred_archive(self)
 ```
 
-This method is responsible for returning a subclass of the type Archive. There are two provided in `sos.utilities`, `TarFileArchive` and `ZipFileArchive`. The default is `TarFileArchive`.
+This method is responsible for returning a subclass of the type Archive. There are two provided in `sos.utilities`, `TarFileArchive` and `ZipFileArchive`. The default is `TarFileArchive`. An abstract `FileCacheArchive` provides a facility for building a temporary archive at a policy defined location in the file system. Subclasses should override the `finalize()` method to create a final archive file from the temporary tree. This class is used by the current `TarFileArchive` implementation. 
 
 
 ```python
-def validatePlugin(self, plugin_class)
+def validate_plugin(self, plugin_class)
 ```
 
-The `validatePlugin()` method is called once for each plugin that is dynamically loaded by Sosreport to determine it's fitness to run on the determined distribution. This is usually done by checking the Superclass of the plugin. It is expected for plugins to tell Sosreport which distribution(s) that they support by Tagging themselves with the proper superclasses. You should only override this method if you need to do something more complex than checking the plugin's class hierarchy.
+The `validate_plugin()` method is called once for each plugin that is dynamically loaded by Sosreport to determine it's fitness to run on the determined distribution. This is usually done by checking the Superclass of the plugin. It is expected for plugins to tell Sosreport which distribution(s) that they support by Tagging themselves with the proper superclasses. You should only override this method if you need to do something more complex than checking the plugin's class hierarchy.
 
 ## Linux Policies
 
 Be aware that if you wish to add a policy for a Linux-based operating system that you may want to start with the `LinuxPolicy` superclass. This policy contains many helpful implementations that should save you a lot of work.
 
 ## Package Managers
-
+***NOTE: See [Issue #80](//github.com/user/project/issues/80) for discussion of the PackageManager API. Package NVR data is currently not supported.***
+ 
 Generally, any platform with a package manager can be supported simply by using the `PackageManager` superclass and providing a string that defines how to get a full listing of packages on the system in the following format:
 
 `package name|major.minor.bugfix version\n`
