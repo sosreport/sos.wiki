@@ -1,3 +1,5 @@
+***The AS7Mixin was deprecated and removed prior to the release of sos-3.0***
+
 The `AS7Mixin` superclass provides utility functions for plugins that target the JBOSS Application Server version 7. The following is an overview of all the methods provided by the mixin class:
 
 ### class Request(resource, operation='read-resource', parameters=None)
