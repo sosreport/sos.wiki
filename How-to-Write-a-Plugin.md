@@ -21,17 +21,34 @@ class CopyTest(Plugin, RedHatPlugin):
     """This plugin copies some stuff"""
 
     def setup(self):
-        self.addCopySpecs([
+        self.add_copy_specs([
             "/path/to/something/interesting",
             "/path/to/something/else/interesting",
-            ])
+        ])
 ```
 
-The above will copy the two files specified in the `addCopySpecs` method to the final archive.
+The above will copy the two files specified in the `add_copy_specs` method to the final archive.
+
+If you only need to add a single file you can call the `add_copy_spec` method instead:
+
+```python
+    def setup(self):
+        self.add_copy_spec("/path/to/something/interesting")
+```
+
+A final version allows optional size-limiting and 'tailing' of files to limit the final report size. Currently this method should only be used for single files or globs that expand to a list of files; size-limiting is not applied to directories added recursively via this method.
+
+```python
+    def add_copy_spec_limit(self, copyspec, sizelimit=None, tailit=True):
+        """Add a file or glob but limit it to sizelimit megabytes. If fname is
+        a single file the file will be tailed to meet sizelimit. If the first
+        file in a glob is too large it will be tailed to meet the sizelimit.
+        """
+```
 
 ## I want to run a program too
 
-If you wish to collect the output of a program as part of your collection process then you only need to call the `collectExtOutput` method.
+If you wish to collect the output of a program as part of your collection process then you can call the `add_cmd_output` method:
 
 ```python
 from sos.plugins import Plugin, RedHatPlugin
@@ -40,15 +57,28 @@ class CopyTest(Plugin, RedHatPlugin):
     """This plugin copies some stuff"""
 
     def setup(self):
-        self.collectExtOutput("/path/to/bin -v")
-        self.collectExtOutput('/path/to/bin | /path/to/another/bin | grep -v "stuff I want to omit"')
+        self.add_cmd_output("bin -v")
 ```
 
-The `collectExtOutput` method will execute it's argument via the shell. The output of the command will be added to the report archive under `sos_commands/plugin_name/mangled_command_name`. Additionally, the command will be added to the report index automatically.
+The `add_cmd_output` method will execute it's argument without a shell using the PATH specified by the active policy. There is normally no need to specify an absolute path. If you need to use shell syntax this can be done by calling `sh -c "<command string>"`.
+
+The output of the command will be added to the report archive under `sos_commands/plugin_name/mangled_command_name`. Mangling converts spaces to underscores and removes other characters that are illegal or problematic in path names.
+
+Additionally, the command will be added to the report index automatically.
+
+The `add_cmd_output` method also accepts several keyword parameters to control the collection process:
+
+```python
+    def add_cmd_outputs(self, cmds, timeout=300, runat=None):
+        """Run a list of programs and collect the output"""
+```
+
+The `timeout` parameter sets a maximum time (in seconds) to wait for the child process to exit. After this time sos will abandon the child and continue with report generation. A directory may be specified via the `runat` program. The child will switch to this directory before executing the command.
+
 
 ## Dependencies
 
-You can inform sosreport that your plugin should not be run unless certain conditions are met. In order to do this define a `checkenabled` method. Sosreport provides default behavior for this method if all you want to do is check for files on the system or for installed packages.
+You can inform sosreport that your plugin should only run when certain conditions are met. The default behavior checks for the presence of files or packages specified in the plugin class. More complex checks can be implemented by overriding the `checkenabled` method of the base `Plugin` class. 
 
 ```python
 from sos.plugins import Plugin, RedHatPlugin
@@ -57,10 +87,10 @@ class DepTest(Plugin, RedHatPlugin):
     """This plugin depends on a file or package"""
 
     files = ('/path/to/file/I/need',)
-    packages = ('nameOfPackageINeed',)
+    packages = ('name-of-package',)
 
     def setup(self):
-        self.addCopySpecs([
+        self.add_copy_specs([
             "/path/to/something",
             "/path/to/something/else",
         ])
