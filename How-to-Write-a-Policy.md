@@ -53,7 +53,7 @@ The `validate_plugin()` method is called once for each plugin that is dynamicall
 Be aware that if you wish to add a policy for a Linux-based operating system that you may want to start with the `LinuxPolicy` superclass. This policy contains many helpful implementations that should save you a lot of work.
 
 ## Package Managers
-***NOTE: See [Issue #80](//github.com/user/project/issues/80) for discussion of the PackageManager API. Package NVR data is currently not supported.***
+***NOTE: See [Issue #80](//github.com/user/project/issues/80) for discussion of the PackageManager API.***
  
 Generally, any platform with a package manager can be supported simply by using the `PackageManager` superclass and providing a string that defines how to get a full listing of packages on the system in the following format:
 
@@ -72,7 +72,7 @@ from sos.policies import PackageManager
 
 class MyPackageManager(PackageManager):
 
-    def allPkgs(self):
+    def all_pkgs(self):
         return {
             'package_name': {
                 'name': 'package_name',
@@ -88,35 +88,35 @@ The default PackageManager class should work if you lack a real package manager 
 
 class PackageManager(object):
 
-    def allPkgsByName(self, name):
+    def all_pkgs_by_name(self, name):
         """
         Return a list of packages that match name.
         """
         return fnmatch.filter(self.allPkgs().keys(), name)
 
-    def allPkgsByNameRegex(self, regex_name, flags=None):
+    def all_pkgs_by_name_regex(self, regex_name, flags=None):
         """
         Return a list of packages that match regex_name.
         """
         reg = re.compile(regex_name, flags)
         return [pkg for pkg in self.allPkgs().keys() if reg.match(pkg)]
 
-    def pkgByName(self, name):
+    def pkg_by_name(self, name):
         """
         Return a single package that matches name.
         """
         try:
-            self.AllPkgsByName(name)[-1]
+            self.all_pkgs_by_name(name)[-1]
         except Exception:
             return None
 
-    def allPkgs(self):
+    def all_pkgs(self):
         """
         Return a list of all packages.
         """
         return []
 
-    def pkgNVRA(self, pkg):
+    def pkg_nvra(self, pkg):
         fields = pkg.split("-")
         version, release, arch = fields[-3:]
         name = "-".join(fields[:-3])
