@@ -1,5 +1,3 @@
-WIP
-
 ## Submitting Pull requests:
 
 + Please write clear commit subjects and messages
@@ -46,7 +44,7 @@ Date:   Mon Jun 2 15:27:10 2014 +0100
   + Not required, but advisable to use [feature/patch][0] branches when working with new code.
 + All pull requests should be against **master** branch
 + All unit tests must pass before the pull request is accepted.
-+ All commits **must** be accompanied by a `Signed-off-by: Firstname Lastname <email@address.com>`
++ All commits **must** be accompanied by a `Signed-off-by: Firstname Lastname <email@address.com>` (`<email at address.com>` and other obfuscations are fine too)
 + Make sure you are following [pep8 style guidelines](http://www.python.org/dev/peps/pep-0008/)
 
 ### Optional but very helpful
