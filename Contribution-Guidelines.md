@@ -2,8 +2,46 @@ WIP
 
 ## Submitting Pull requests:
 
-+ Please write good commit summaries.
-  + Include any issues the code fixes (e.g. Closes: #1)
++ Please write clear commit subjects and messages
+  + The subject should make it clear what the patch changes for e.g.:
+
+    `[archive] Fix TarArchive permission handling`
+
+    is preferred over:
+
+    `Fix permission handling`
+
+  + Commits that affect a single plugin should be tagged with the plugin name in brackets in the subject line, for e.g.:
+
+    `[networking] Add NetworkManager nmcli support`
+  + Include any issues the code fixes (e.g. Closes: #1) on a separate line
+  + If working around python or other external behavior describe this in the full commit message for e.g.:
+
+```
+commit 6501013bb780161e941f5e078a6ed7052f670a51
+Author: Bryn M. Reeves <bmr@redhat.com>
+Date:   Mon Jun 2 15:27:10 2014 +0100
+
+    Make sure grub password regex handles all cases
+    
+    The regex to match passwords in grub.conf needs to handle both
+    the --md5 and non-md5 cases and to apply the substitution only
+    to the secret part (password or password hash).
+    
+    This needs to deal with the fact that python will return 'None'
+    for unmatched pattern groups leading to an exception in re.subn()
+    if not all referenced groups match for a given string (in contrast
+    to e.g. the perl approach of treating these groups as the empty
+    string).
+    
+    Make this explicit by using an empty alternate in the possibly
+    unmatched '--md5' group:
+    
+                r"(password\s*)(--md5\s*|\s*)(.*)",
+                r"\1\2********"
+    
+    Signed-off-by: Bryn M. Reeves <bmr@redhat.com>
+```
 + Each developer should fork sosreport into their accounts repository.
   + Not required, but advisable to use [feature/patch][0] branches when working with new code.
 + All pull requests should be against **master** branch
