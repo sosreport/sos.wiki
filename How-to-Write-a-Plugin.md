@@ -9,6 +9,7 @@ from sos.plugins import Plugin, RedHatPlugin
 
 class MyPlugin(Plugin, RedHatPlugin):
     pass
+
 ```
 
 ## Let's copy some stuff
@@ -25,6 +26,7 @@ class CopyTest(Plugin, RedHatPlugin):
             "/path/to/something/interesting",
             "/path/to/something/else/interesting",
         ])
+
 ```
 
 The above will copy the two files specified in the `add_copy_specs` method to the final archive.
@@ -34,9 +36,10 @@ If you only need to add a single file you can call the `add_copy_spec` method in
 ```python
     def setup(self):
         self.add_copy_spec("/path/to/something/interesting")
+
 ```
 
-A final version allows optional size-limiting and 'tailing' of files to limit the final report size. Currently this method should only be used for single files or globs that expand to a list of files; size-limiting is not applied to directories added recursively via this method.
+A final version allows optional size-limiting and 'tailing' of files to limit the final report size. Currently this method should only be used for single files or globs that expand to a list of files; size-limiting is not applied to directories added recursively via this method. The `tailit` option should only be used with line formatted text data; attempting to use this option with binary files will lead to unpredictable results.
 
 ```python
     def add_copy_spec_limit(self, copyspec, sizelimit=None, tailit=True):
@@ -44,11 +47,12 @@ A final version allows optional size-limiting and 'tailing' of files to limit th
         a single file the file will be tailed to meet sizelimit. If the first
         file in a glob is too large it will be tailed to meet the sizelimit.
         """
+
 ```
 
 ## I want to run a program too
 
-If you wish to collect the output of a program as part of your collection process then you can call the `add_cmd_output` method:
+If you wish to collect the output of a program as part of your collection process call the `add_cmd_output` method:
 
 ```python
 from sos.plugins import Plugin, RedHatPlugin
@@ -58,6 +62,7 @@ class CopyTest(Plugin, RedHatPlugin):
 
     def setup(self):
         self.add_cmd_output("bin -v")
+
 ```
 
 The `add_cmd_output` method will execute it's argument without a shell using the PATH specified by the active policy. There is normally no need to specify an absolute path. If you need to use shell syntax this can be done by calling `sh -c "<command string>"`.
@@ -66,19 +71,38 @@ The output of the command will be added to the report archive under `sos_command
 
 Additionally, the command will be added to the report index automatically.
 
+Attempting to run a command that isn't installed is not treated as an error (but errors produced by commands that are found are logged) - it's fine to go ahead and speculatively try commands in a plugin without explicitly checking for their presence.
+
 The `add_cmd_output` method also accepts several keyword parameters to control the collection process:
+
+```python
+    def add_cmd_output(self, exe, suggest_filename=None,
+                       root_symlink=None, timeout=300,
+                       runat=None):
+        """Run a program and collect the output"""
+
+```
+
+Setting `suggest_filename` allows a plugin to override the default choice of file name in the report archive.
+
+A symbolic link to the collected file from the report's root directory can be requested using the `root_symlink` parameter.
+
+The `timeout` parameter sets a maximum time (in seconds) to wait for the child process to exit. After this time sos will abandon the child and continue with report generation.
+
+A directory may be specified via the `runat` program. The child will switch to this directory before executing the command.
+
+A simpler interface to allow several commands to be run with the same timeout and path also exists:
 
 ```python
     def add_cmd_outputs(self, cmds, timeout=300, runat=None):
         """Run a list of programs and collect the output"""
-```
 
-The `timeout` parameter sets a maximum time (in seconds) to wait for the child process to exit. After this time sos will abandon the child and continue with report generation. A directory may be specified via the `runat` program. The child will switch to this directory before executing the command.
+```
 
 
 ## Dependencies
 
-You can inform sosreport that your plugin should only run when certain conditions are met. The default behavior checks for the presence of files or packages specified in the plugin class. More complex checks can be implemented by overriding the `checkenabled` method of the base `Plugin` class. 
+You can inform sosreport that your plugin should only run when certain conditions are met. The default behavior checks for the presence of files or packages specified in the plugin class. More complex checks can be implemented by overriding the `check_enabled` method of the base `Plugin` class. 
 
 ```python
 from sos.plugins import Plugin, RedHatPlugin
@@ -94,11 +118,12 @@ class DepTest(Plugin, RedHatPlugin):
             "/path/to/something",
             "/path/to/something/else",
         ])
+
 ```
 
 **Note**: if you use a tuple for `files` or `packages` be sure that you place the trailing comma in the case of a 1-tuple. `('some string')` does *not* create a 1-tuple, but `('some string',)` does.
 
-Be aware that if *any* of the files or packages are found then the plugin will attempt to run. If you need to ensure that multiple files are in place or multiple packages are in place then you will want to implement your own `checkenabled` method.
+Be aware that if *any* of the files or packages are found then the plugin will attempt to run. If you need to ensure that multiple files are in place or multiple packages are in place then you will want to implement your own `check_enabled` method.
 
 ```python
 from sos.plugins import Plugin, RedHatPlugin
@@ -107,14 +132,15 @@ from os.path import exists
 class DepTest(Plugin, RedHatPlugin):
     """This plugin depends on something"""
 
-    def checkenabled(self):
+    def check_enabled(self):
         return exists('/path/to/thing/i/need') and exists('/path/to/other/thing/i/need')
 
     def setup(self):
-        self.addCopySpecs([
+        self.add_copy_specs([
             "/path/to/something",
             "/path/to/something/else",
         ])
+
 ```
 
 ## Run as a Regular User
@@ -130,6 +156,7 @@ class MyPlugin(Plugin, IndependentPlugin):
 
     def setup(self):
         pass
+
 ```
 
 ## Cross Platform Plugins
@@ -143,6 +170,7 @@ class MyPlugin(Plugin, IndependentPlugin):
 
     def setup(self):
         pass # do stuff
+
 ```
 
 However, if you need to do different things on different platforms you need to define one plugin per platform, like so:
@@ -164,6 +192,7 @@ class MyDebianPlugin(Plugin, DebianPlugin):
 
     def setup(self):
         pass # do debian specific stuff
+
 ```
 
 Notice how both plugins have a class-level `name` attribute. This should be the same for all platform-specific implementations of your plugin. The name attribute determines the name presented to the user for plugin selection as well as option definition. 
@@ -191,8 +220,9 @@ class MyRedHatPlugin(MyPlugin, RedHatPlugin):
 class MyDebianPlugin(MyPlugin, DebianPlugin):
 
     def setup(self):
-        super(MyDebianPlugin, self).setup()
+        `
         pass # do debian specific stuff
+
 ```
 
-Note how the *leaf* classes are still the only ones that subclass things like `RedHatPlugin` and `DebianPlugin`. This ensures that your shared plugin class does not get run as a plugin on its own.
+Note how the *leaf* classes are still the only ones that subclass things like `RedHatPlugin` and `DebianPlugin`. This ensures that your shared plugin class does not get run as a plugin on its own. Note that for this scheme to work correctly it's important for the leaf classes to use appropriate `super(MySuperClass, self).method()` calls in order to properly inherit the generic plugin's behavior (unless intentionally overriding an entire method).
