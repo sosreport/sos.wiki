@@ -133,7 +133,11 @@ class DepTest(Plugin, RedHatPlugin):
     """This plugin depends on something"""
 
     def check_enabled(self):
-        return exists('/path/to/thing/i/need') and exists('/path/to/other/thing/i/need')
+        files = [
+            '/path/to/thing/i/need',
+            '/path/to/other/thing/i/need'
+        ]
+        return all(map(exists,files))
 
     def setup(self):
         self.add_copy_specs([
