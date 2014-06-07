@@ -224,7 +224,6 @@ class MyRedHatPlugin(MyPlugin, RedHatPlugin):
 class MyDebianPlugin(MyPlugin, DebianPlugin):
 
     def setup(self):
-        `
         pass # do debian specific stuff
 
 ```
