@@ -43,6 +43,7 @@ Date:   Mon Jun 2 15:27:10 2014 +0100
 + Each developer should fork sosreport into their accounts repository.
   + Not required, but advisable to use [feature/patch][0] branches when working with new code.
 + All pull requests should be against **master** branch
++ We avoid merge commits in master so branches may need to be rebased over the master-du-jour prior to merging
 + All unit tests must pass before the pull request is accepted.
 + All commits **must** be accompanied by a `Signed-off-by: Firstname Lastname <email@address.com>` (`<email at address.com>` and other obfuscations are fine too)
 + Make sure you are following [pep8 style guidelines](http://www.python.org/dev/peps/pep-0008/)
