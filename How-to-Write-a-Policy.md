@@ -43,6 +43,7 @@ any third party.
 No changes will be made to system configuration.
 %(vendor_text)s
 """)
+```
 
 The Red Hat Enterprise Linux policy provides an alternate set of tag definitions and message:
 
