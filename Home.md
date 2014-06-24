@@ -5,6 +5,7 @@
 
 Most plugins require root privileges. An effort is underway to make a subset of plugins functional for normal users (see [Issue #298](https://github.com/sosreport/sos/issues/298) and [Issue #164](https://github.com/sosreport/sos/issues/164)).
 
+Man pages:
 + [sosreport.1](https://github.com/sosreport/sos/wiki/sosreport.1)
 + [sos.conf.5](https://github.com/sosreport/sos/wiki/sos.conf.5)
 
