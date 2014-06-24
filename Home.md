@@ -1,6 +1,6 @@
-## For Users
+# For Users
 
-# Running sos
+## Running sos
 
 + To get a full listing of options for sosreport run the following: `sosreport -h`
 + To get a full listing of available plugins and their options run the following: `sosreport -l`
@@ -11,10 +11,13 @@ Man pages:
 + [sosreport.1](https://github.com/sosreport/sos/wiki/sosreport.1)
 + [sos.conf.5](https://github.com/sosreport/sos/wiki/sos.conf.5)
 
-## For Developers
+# For Developers
 
+## Developer guides
 + [[How to Write a Plugin]]
 + [[How to Write a Policy]] 
+
+## Submitting patches and pull requests
 + [[Contribution Guidelines]]
 
 ## Stay in touch
