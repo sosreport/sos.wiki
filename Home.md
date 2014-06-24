@@ -7,7 +7,7 @@
 + For most situations it's best to run sos with the default set of plugins enabled:
 
 ```
-[bmr@hex ~]# sosreport
+[bmr@hex ~]$ sudo sosreport
 sosreport (version 3.2)
 
 This command will collect system configuration and diagnostic
@@ -30,7 +30,7 @@ Press ENTER to continue, or CTRL-C to quit.
 If you don't want to be prompted for information while sos runs use batch mode:
 
 ```
-[bmr@hex ~]# sosreport --batch
+[bmr@hex ~]$ sudo sosreport --batch
 
 sosreport (version 3.2)
 
@@ -74,7 +74,7 @@ The checksum is: ec1a45543567b519d5fb6683d573143b
 
 Please send this file to your support representative.
 
-[bmr@hex ~]#  
+[bmr@hex ~]$  
 ```
 
 Most plugins require root privileges. An effort is underway to make a subset of plugins functional for normal users (see [Issue #298](https://github.com/sosreport/sos/issues/298) and [Issue #164](https://github.com/sosreport/sos/issues/164)).
