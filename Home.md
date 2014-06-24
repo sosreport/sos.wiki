@@ -1,5 +1,7 @@
 ## For Users
 
+# Running sos
+
 + To get a full listing of options for sosreport run the following: `sosreport -h`
 + To get a full listing of available plugins and their options run the following: `sosreport -l`
 
