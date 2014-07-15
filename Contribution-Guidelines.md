@@ -45,13 +45,16 @@ Date:   Mon Jun 2 15:27:10 2014 +0100
 + All pull requests should be against **master** branch
 + We avoid merge commits in master so branches may need to be rebased over the master-du-jour prior to merging
 + All unit tests must pass before the pull request is accepted.
-+ All commits **must** be accompanied by a `Signed-off-by: Firstname Lastname <email@address.com>` (`<email at address.com>` and other obfuscations are fine too)
++ All commits **must** be accompanied by a `Signed-off-by: Firstname Lastname <email@example.com>`
+  + `<email at example dot com>` and other obfuscations are fine too.
+  + Use `git commit -s` to automatically add a Signed-off-by with your configured git user details.
 + Make sure you are following [pep8 style guidelines](http://www.python.org/dev/peps/pep-0008/)
 
 ### Optional but very helpful
 
-+ A location to a sosreport archive where the new code was performed.
++ An sosreport archive generated using the changed code   
 + Any functional tests we should be aware of in order to verify the pull requests.
-
++ Where possible a test case for the in-tree nosetest suite
+  + See the existing cases in `tests/` for examples 
 
  [0]: http://nvie.com/posts/a-successful-git-branching-model/
