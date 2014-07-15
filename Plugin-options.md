@@ -63,6 +63,7 @@ Global plugin options are normal command line switches that are exposed for all 
 Plugins access these via the same `get_option()` method used for plugin specific options. Any dashes in the option name are replaced with underscores:
 
 ```python
+
         limit = self.get_option("log_size")
         self.add_copy_spec_limit("/var/log/foo.log", sizelimit=limit)
         if self.get_option("all_logs"):
@@ -70,22 +71,25 @@ Plugins access these via the same `get_option()` method used for plugin specific
 
         if self.get_option("verify"):
             self.add_cmd_output("foo --verify")
+
 ```
 
 See the existing plugins for more examples of plugin options in use:
 
 ```python
-         if self.get_option("verify"):
-            if self.get_option("rpmva"):
-                self.add_cmd_output("rpm -Va", root_symlink = "rpm-Va", timeout = 3600)
-            else:
-                pkgs_by_regex = self.policy().package_manager.all_pkgs_by_name_regex
-                verify_list = map(pkgs_by_regex, self.verify_list)
-                verify_pkgs = ""
-                for pkg_list in verify_list:
-                    for pkg in pkg_list:
-                        if 'debuginfo' in pkg or 'devel' in pkg:
-                            continue
-                        verify_pkgs = "%s %s" % (verify_pkgs, pkg)
-                self.add_cmd_output("rpm -V %s" % verify_pkgs)
+
+ if self.get_option("verify"):
+    if self.get_option("rpmva"):
+        self.add_cmd_output("rpm -Va", root_symlink = "rpm-Va", timeout = 3600)
+    else:
+        pkgs_by_regex = self.policy().package_manager.all_pkgs_by_name_regex
+        verify_list = map(pkgs_by_regex, self.verify_list)
+        verify_pkgs = ""
+        for pkg_list in verify_list:
+            for pkg in pkg_list:
+                if 'debuginfo' in pkg or 'devel' in pkg:
+                    continue
+                verify_pkgs = "%s %s" % (verify_pkgs, pkg)
+        self.add_cmd_output("rpm -V %s" % verify_pkgs)
+
 ```
