@@ -56,11 +56,23 @@ Option lines can get quite long so the recommended style is as shown: put the op
 
 Global plugin options are normal command line switches that are exposed for all plugins to use. There are currently three defined global plugin options:
 
-    * `--verify`, causes plugins to perform plugin-specific data verification where possible (e.g. package manager verification. May greatly increase runtime).
-    * `all-logs`, causes plugins to attempt to collect all available log data (may greatly increase the size of reports).
-    * `log-size`, specify a limit for per-log file data collection
+* `--verify`, causes plugins to perform plugin-specific data verification where possible (e.g. package manager verification. May greatly increase runtime).
+* `--all-logs`, causes plugins to attempt to collect all available log data (may greatly increase the size of reports).
+* `--log-size`, specify a limit for per-log file data collection
 
-Plugins access these via the same `get_option()` method used for plugin specific options:
+Plugins access these via the same `get_option()` method used for plugin specific options. Any dashes in the option name are replaced with underscores:
+
+```python
+        limit = self.get_option("log_size")
+        self.add_copy_spec_limit("/var/log/foo.log", sizelimit=limit)
+        if self.get_option("all_logs"):
+            self.add_copy_spec("/var/log/foo.log*")
+
+        if self.get_option("verify"):
+            self.add_cmd_output("foo --verify")
+```
+
+See the existing plugins for more examples of plugin options in use:
 
 ```python
          if self.get_option("verify"):
