@@ -1,5 +1,9 @@
 ## Submitting Pull requests:
 
++ Commit messages should be split over multiple lines where necessary and are
+  (with the exception of e.g. long command, log, or other output that should
+   be included verbatim) hard-wrapped at 72 characters.
+
 + Please write clear commit subjects and messages
   + The subject should make it clear what the patch changes for e.g.:
 
