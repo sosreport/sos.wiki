@@ -33,3 +33,5 @@ do_nosetests nosetests || fail nosetests
 # If there are whitespace errors, print the offending file names and fail.
 exec git diff-index --check --cached $against --
 ```
+
+A failure in any of the tests will cause the commit to be rejected. Fix the problem, update the index and try again.
