@@ -231,7 +231,7 @@ class MyDebianPlugin(MyPlugin, DebianPlugin):
 
 Note how the *leaf* classes are still the only ones that subclass things like `RedHatPlugin` and `DebianPlugin`. This ensures that your shared plugin class does not get run as a plugin on its own. Note that for this scheme to work correctly it's important for the leaf classes to use appropriate `super(MySuperClass, self).method()` calls in order to properly inherit the generic plugin's behavior (unless intentionally overriding an entire method).
 
-## Common gotcha's
+## Things to remember
 
 If unicode characters are included in the source of your plugin commonly seen with a person's name in the copyright. Python 2 will require adding the following to the code somewhere near the top:
 
