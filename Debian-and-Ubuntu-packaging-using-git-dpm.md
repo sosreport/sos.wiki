@@ -1,6 +1,3 @@
-Ubuntu and Debian packaging for sosreport
-=========================================
-
 Debian packaging for sosreport is done using the
 [git-dpm](https://wiki.debian.org/PackagingWithGit/GitDpm) tool that
 facilitate the management of quilt patches. In short, each quilt patch
@@ -82,7 +79,7 @@ Apply git-dpm to an existing package
 
 From now on, each Quilt patch is one git commit :
 
-$ git log --oneline
+    $ git log --oneline
     d76df59 update debian/patches directory
     d9fe6a2 Import sosreport 3.1-1ubuntu3
     defaa3a Import sosreport_3.1-1ubuntu3.dsc
@@ -101,50 +98,52 @@ $ git log --oneline
 Remove an existing patch (precise 3.1 build example)
 ====================================================
 
-`$ git checkout ubuntu/utopic`\
-`$ git checkout -b ubuntu/precise`\
-`$ ls debian/patches`\
-**`0001-Use-input-method-from-python-six.patch`**`       0003-collect-cloud-init-log.patch  0005-get-interfaces.d.patch`\
-`0002-do_not_collect_isos_in_cobbler_plugin.patch  0004-fix-command-not-found.patch   series`
+    $ git checkout ubuntu/utopic
+    $ git checkout -b ubuntu/precise
+    $ ls debian/patches
+    **`0001-Use-input-method-from-python-six.patch`**`       0003-collect-cloud-init-log.patch  0005-get-interfaces.d.patch
+    0002-do_not_collect_isos_in_cobbler_plugin.patch  0004-fix-command-not-found.patch   series
+    
+    $ git-dpm checkout-patched
+    $ git rebase -i HEAD~5
 
-`$ git-dpm checkout-patched`\
-`$ git rebase -i HEAD~5`\
-`and remove the commit that correspond to the patch that you want removed`\
-`$ git-dpm update-patches`\
-`$ ls debian/patches`\
-`0001-do_not_collect_isos_in_cobbler_plugin.patch  0003-fix-command-not-found.patch  series`\
-`0002-collect-cloud-init-log.patch                 0004-get-interfaces.d.patch`
+and remove the commit that correspond to the patch that you want removed
+
+    $ git-dpm update-patches
+    $ ls debian/patches
+    0001-do_not_collect_isos_in_cobbler_plugin.patch  0003-fix-command-not-found.patch  series
+    0002-collect-cloud-init-log.patch                 0004-get-interfaces.d.patch
 
 Add a new patch
 ===============
 
-`$ ls debian/patches`\
-`0001-do_not_collect_isos_in_cobbler_plugin.patch  0003-fix-command-not-found.patch  series`\
-`0002-collect-cloud-init-log.patch                 0004-get-interfaces.d.patch`\
-`$ git-dpm checkout-patched`\
-`$ patch -p1 < ~/src/sosreport/precise/fix_pysix_issue.patch`\
-`$ git commit -sa`\
-`fix pysix issue for precise`\
-\
-`Some of the pysix functionalities expected are not available`\
-`in precise. Fix accordingly so it builds correctly`\
-`$ git-dpm update-patches`\
-`git-dpm: Calling merge-patched-into-debian first...`\
-`Branche patched-ubuntu/precise supprimée (précédemment 18302ec).`\
-`Patches updated...`\
-`You are now in branch 'ubuntu/precise'`\
-`$ ls debian/patches/`\
-`0001-do_not_collect_isos_in_cobbler_plugin.patch  0003-fix-command-not-found.patch  0005-fix-pysix-issue-for-precise.patch`\
-`0002-collect-cloud-init-log.patch                 0004-get-interfaces.d.patch       series`
+    $ ls debian/patches
+    0001-do_not_collect_isos_in_cobbler_plugin.patch  0003-fix-command-not-found.patch  series
+    0002-collect-cloud-init-log.patch                 0004-get-interfaces.d.patch
+    $ git-dpm checkout-patched
+    $ patch -p1 < ~/src/sosreport/precise/fix_pysix_issue.patch
+    $ git commit -sa
+    fix pysix issue for precise
+
+    Some of the pysix functionalities expected are not available
+    in precise. Fix accordingly so it builds correctly
+    $ git-dpm update-patches
+    git-dpm: Calling merge-patched-into-debian first...
+    Branche patched-ubuntu/precise supprimée (précédemment 18302ec).
+    Patches updated...
+    You are now in branch 'ubuntu/precise'
+    $ ls debian/patches/
+    0001-do_not_collect_isos_in_cobbler_plugin.patch  0003-fix-command-not-found.patch  0005-fix-pysix-issue-for-precise.patch
+    0002-collect-cloud-init-log.patch                 0004-get-interfaces.d.patch       series
 
 Build the resulting source package
 ==================================
 
-`$ mkdir ~/workshop/builds/sosreport/sos-3.1-precise`\
-`$ tar --exclude-vcs --exclude=*.git-dpm -cf - . | $(cd ~/workshop/builds/sosreport/sos-3.1-precise;tar xf -)`\
-`$ pristine-tar checkout sosreport_3.1.orig.tar.gz`\
-`pristine-tar: successfully generated sosreport_3.1.orig.tar.gz`\
-`$ mv sosreport_3.1.orig.tar.gz ~/workshop/builds/sosreport`\
-`$ cd ~/workshop/builds/sosreport/sos-3.1-precise`\
-`$ debuild -S -us -uc`\
-`$ sbuild -A -d precise *dsc`
+    $ mkdir ~/workshop/builds/sosreport/sos-3.1-precise
+    $ tar --exclude-vcs --exclude=*.git-dpm -cf - . | $(cd ~/workshop/builds/sosreport/sos-3.1-precise;tar xf -)
+    $ pristine-tar checkout sosreport_3.1.orig.tar.gz
+    pristine-tar: successfully generated sosreport_3.1.orig.tar.gz
+    $ mv sosreport_3.1.orig.tar.gz ~/workshop/builds/sosreport
+    $ cd ~/workshop/builds/sosreport/sos-3.1-precise
+    $ debuild -S -us -uc
+    $ sbuild -A -d precise *dsc
