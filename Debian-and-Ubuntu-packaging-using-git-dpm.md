@@ -140,7 +140,7 @@ Build the resulting source package
 ==================================
 
     $ mkdir ~/workshop/builds/sosreport/sos-3.1-precise
-    $ tar --exclude-vcs --exclude=*.git-dpm -cf - . | $(cd ~/workshop/builds/sosreport/sos-3.1-precise;tar xf -)
+    $ tar --exclude-vcs --exclude=*.git-dpm -cf - . | $(cd ~/workshop/builds/sosreport/sosreport-3.1-precise;tar xf -)
     $ pristine-tar checkout sosreport_3.1.orig.tar.gz
     pristine-tar: successfully generated sosreport_3.1.orig.tar.gz
     $ mv sosreport_3.1.orig.tar.gz ~/workshop/builds/sosreport
