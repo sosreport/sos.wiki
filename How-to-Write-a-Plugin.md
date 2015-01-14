@@ -22,14 +22,14 @@ class CopyTest(Plugin, RedHatPlugin):
     """This plugin copies some stuff"""
 
     def setup(self):
-        self.add_copy_specs([
+        self.add_copy_spec([
             "/path/to/something/interesting",
             "/path/to/something/else/interesting",
         ])
 
 ```
 
-The above will copy the two files specified in the `add_copy_specs` method to the final archive.
+The above will copy the two files specified in the `add_copy_spec` method to the final archive.
 
 If you only need to add a single file you can call the `add_copy_spec` method instead:
 
@@ -114,7 +114,7 @@ class DepTest(Plugin, RedHatPlugin):
     packages = ('name-of-package',)
 
     def setup(self):
-        self.add_copy_specs([
+        self.add_copy_spec([
             "/path/to/something",
             "/path/to/something/else",
         ])
@@ -140,7 +140,7 @@ class DepTest(Plugin, RedHatPlugin):
         return all(map(exists,files))
 
     def setup(self):
-        self.add_copy_specs([
+        self.add_copy_spec([
             "/path/to/something",
             "/path/to/something/else",
         ])
