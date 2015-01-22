@@ -66,6 +66,6 @@ If the commit was successful then you should see hash that was created. If there
 #References
 * [SOS Contribution Guidelines](https://github.com/sosreport/sos/wiki/Contribution-Guidelines)
 * [Example branching model](http://nvie.com/posts/a-successful-git-branching-model/) that has useful information about `git` branching.
-[Using git hooks to automate tests](https://github.com/sosreport/sos/wiki/Using-git-hooks-to-automate-tests)
+* [Using git hooks to automate tests](https://github.com/sosreport/sos/wiki/Using-git-hooks-to-automate-tests)
 
 
