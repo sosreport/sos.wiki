@@ -1,4 +1,4 @@
-#How to push a branch to `sos` git repo
+#How to push a branch to `sos` git repo on RHEL
 This article explains how to commit a branch with patches to the [sos](https://github.com/sosreport/sos) git repository using RHEL 7. 
 
 Please note that before committing a branch to [sos](https://github.com/sosreport/sos) git repository that it is recommended that a `pre-commit` git script is ran when the code is committed. How to set this up is explained in the following article: [Using git hooks to automate tests](https://github.com/sosreport/sos/wiki/Using-git-hooks-to-automate-tests). It is suggest that this hook is installed in global hooks directory for git before cloning the [sos](https://github.com/sosreport/sos) git repository or installed afterwards in local repository. 
