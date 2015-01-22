@@ -41,7 +41,7 @@ Once you have some changes that needed to be committed then follow a similar pro
 $ git branch
     master
   * sbradley-parted_sector_units
-$ git add block.py
+$ git add sos/plugins/block.py
 $ git commit
 $ git push -u origin sbradley-parted_sector_units
 $ git show
