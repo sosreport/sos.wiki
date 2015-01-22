@@ -43,9 +43,8 @@ $ git branch
   * sbradley-parted_sector_units
 $ git add block.py
 $ git commit
-$ git show
-$ git commit -s --amend
 $ git push -u origin sbradley-parted_sector_units
+$ git show
 $ git branch --all
 ```
 The commit message should look something like the following which conforms to our [Contribution Guidelines](https://github.com/sosreport/sos/wiki/Contribution-Guidelines):
