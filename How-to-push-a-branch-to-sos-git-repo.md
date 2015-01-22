@@ -36,17 +36,31 @@ $ git checkout -b sbradley-parted_sector_units
 *The copying of the `pre-commit` hook script can be skipped if exists global. If the `pre-commit` hook script exists locally then when the new cloned repository was created a copy of that hook should have been copied to `<path to cloned git repo>/.git/hooks/pre-commit`.*
 
 #Creating a new branch on the remote `git` repository 
-Once you have some changes that needed to be committed then follow a similar procedure as below. Make sure that your commit message follows the guidelines that are outlined in the following article:  [Contribution Guidelines · sosreport/sos Wiki](https://github.com/sosreport/sos/wiki/Contribution-Guidelines). *The `--amend` command only needs to be ran if you want to make changes to the commit message.*
+Once you have some changes that needed to be committed then follow a similar procedure as below. Make sure that your commit message follows the guidelines that are outlined in the following article:  [Contribution Guidelines](https://github.com/sosreport/sos/wiki/Contribution-Guidelines). *The `--amend` command only needs to be ran if you want to make changes to the commit message.*
 ```
 $ git branch
     master
   * sbradley-parted_sector_units
-$  git add block.py
-$  git commit -m "[block] Don't use parted human readable output - rhbz #1183770 Changed the parted command to return data in sectors units instead of human readable form."
+$ git add block.py
+$ git commit
 $ git show
 $ git commit -s --amend
 $ git push -u origin sbradley-parted_sector_units
 $ git branch --all
+```
+The commit message should look something like the following which conforms to our [Contribution Guidelines](https://github.com/sosreport/sos/wiki/Contribution-Guidelines):
+```
+# git log -1
+commit f2d9d8d04ec2781dd515d0bb370df2ac59983b68
+Author: Shane Bradley <sbradley@redhat.com>
+Date:   Tue Jan 20 11:08:59 2015 -0500
+
+    [block] Don't use parted human readable output - rhbz #1183770
+
+    Changed the parted command to return data in sectors units
+    instead of human readable form.
+
+    Signed-off-by: Shane Bradley <sbradley@redhat.com>
 ```
 If the commit was successful then you should see hash that was created. If there was errors then then commit will fail. Once those errors(generated possibly by the `pre-commit` script) are resolved then you can commit the patches again. 
 
