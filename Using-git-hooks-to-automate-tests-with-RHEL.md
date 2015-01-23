@@ -26,9 +26,9 @@ $ cat ~/.git-templates/hooks/pre-commit
 do_nosetests33() {
     # Run python 3.3 tests against the files being commmitted.
     if which scl > /dev/null 2>&1; then
-	scl enable python33 "$1 -v --with-coverage --cover-package=sos --cover-html";
+        scl enable python33 "$1 -v --with-coverage --cover-package=sos --cover-html";
     else
-	do_nosetests $1;
+        do_nosetests $1;
     fi
 }
 
