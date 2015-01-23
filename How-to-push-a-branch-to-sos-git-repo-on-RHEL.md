@@ -63,6 +63,9 @@ Date:   Tue Jan 20 11:08:59 2015 -0500
 ```
 If the commit was successful then you should see hash that was created. If there was errors then then commit will fail. Once those errors(generated possibly by the `pre-commit` script) are resolved then you can commit the patches again. 
 
+#After pushing changes to a remote branch
+After pushing changes to a remote branch, the next step is to do `pull request` as stated in the  [Contribution Guidelines](https://github.com/sosreport/sos/wiki/Contribution-Guidelines).  These steps are outlined in the following article: [Creating a pull request - User Documentation](https://help.github.com/articles/creating-a-pull-request/).
+
 #References
 * [SOS Contribution Guidelines](https://github.com/sosreport/sos/wiki/Contribution-Guidelines)
 * [Example branching model](http://nvie.com/posts/a-successful-git-branching-model/) that has useful information about `git` branching.
