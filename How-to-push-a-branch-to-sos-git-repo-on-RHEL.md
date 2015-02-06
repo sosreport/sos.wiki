@@ -1,5 +1,5 @@
 #How to push a branch to `sos` git repo on RHEL
-This article explains how to commit a branch with patches to the [sos](https://github.com/sosreport/sos) git repository using RHEL 7. 
+This article explains how to commit a branch with patches to the [sos](https://github.com/sosreport/sos) git repository using RHEL 7. **This article assumes that user has permissions to push commits to [sos](https://github.com/sosreport/sos).**
 
 Please note that before committing a branch to [sos](https://github.com/sosreport/sos) git repository that it is recommended that a `pre-commit` git script is ran when the code is committed. How to set this up is explained in the following article: [Using git hooks to automate tests with RHEL](https://github.com/sosreport/sos/wiki/Using-git-hooks-to-automate-tests-with-RHEL). It is suggest that this hook is installed in global hooks directory for `git` before cloning the [sos](https://github.com/sosreport/sos) git repository or installed afterwards in local repository(`.git/hooks/pre-commit`). 
 
@@ -24,7 +24,6 @@ $ yum install python33 python33-python-nose python33-python-six scl-utils
 Upstream uses the following  branch `remotes/origin/master` where all the branches that contain fixes will eventually be merged into. All of our local branches should be built against the `master` on the remote [sos](https://github.com/sosreport/sos) git repository. 
 
 *It is recommend that for each patch or set of related patches that a branch be created that will contains only those patches. The branch name should be simple description that explaining the patches contain in the new branch.*
-
 ```
 $ mkdir ~/git/sos
 $ cd ~/git/sos
