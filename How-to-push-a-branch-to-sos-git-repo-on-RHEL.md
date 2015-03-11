@@ -48,17 +48,19 @@ $ git push -u origin sbradley-parted_sector_units
 $ git show
 $ git branch --all
 ```
-The commit message should look something like the following which conforms to our [Contribution Guidelines](https://github.com/sosreport/sos/wiki/Contribution-Guidelines):
+The commit message should look something like the following which conforms to our [Contribution Guidelines](https://github.com/sosreport/sos/wiki/Contribution-Guidelines) and include a `Fixes` line if there is an issue opened that is resolved with this commit:
 ```
 # git log -1
 commit f2d9d8d04ec2781dd515d0bb370df2ac59983b68
 Author: Shane Bradley <sbradley@redhat.com>
 Date:   Tue Jan 20 11:08:59 2015 -0500
 
-    [block] Don't use parted human readable output - rhbz #1183770
+    [block] Don't use parted human readable output 
 
     Changed the parted command to return data in sectors units
     instead of human readable form.
+ 
+    Fixes: #42
 
     Signed-off-by: Shane Bradley <sbradley@redhat.com>
 ```
