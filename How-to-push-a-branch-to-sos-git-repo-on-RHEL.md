@@ -4,8 +4,8 @@ This article explains how to commit a branch with patches to the [sos](https://g
 Please note that before committing a branch to [sos](https://github.com/sosreport/sos) git repository that it is recommended that a `pre-commit` git script is ran when the code is committed. How to set this up is explained in the following article: [Using git hooks to automate tests with RHEL](https://github.com/sosreport/sos/wiki/Using-git-hooks-to-automate-tests-with-RHEL). It is suggest that this hook is installed in global hooks directory for `git` before cloning the [sos](https://github.com/sosreport/sos) git repository or installed afterwards in local repository(`.git/hooks/pre-commit`). 
 
 For the `pre-commit` script to run successfully, RHEL 7 needs the following packages installed:
-* `python-2.7`:  `python`, `python-six`, `python-nose`, and `python-pep8`
-* `python-3.3`: `python33`, `python33-python-nose`, `python33-python-six`, and `scl-utils`
+* `python-2.7`:  `python`, `python-six`, `python-nose`, `python-coverage`, and `python-pep8`
+* `python-3.3`: `python33`, `python33-python-nose`, `python33-python-six`, `python33-python-coverage`, and `scl-utils`
 
 The `python-2.7` packages are included in the RHEL 7 base channel except for `python-pep8` which is located on [EPEL](http://download.fedoraproject.org/pub/epel/7/x86_64/repoview/epel-release.html). To install these then run commands similar to the following:
 ```
