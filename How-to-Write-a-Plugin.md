@@ -65,6 +65,8 @@ class CopyTest(Plugin, RedHatPlugin):
 
 ```
 
+Like `add_copy_spec` the `add_cmd_output` method will also accept a list of programs to run. In this case any other parameters provided to the method will be applied to every program in the list. Note that if using the `root_symlink` parameter only a single command is supported.
+
 The `add_cmd_output` method will execute it's argument without a shell using the PATH specified by the active policy. There is normally no need to specify an absolute path. If you need to use shell syntax this can be done by calling `sh -c "<command string>"`.
 
 The output of the command will be added to the report archive under `sos_commands/plugin_name/mangled_command_name`. Mangling converts spaces to underscores and removes other characters that are illegal or problematic in path names.
@@ -79,7 +81,7 @@ The `add_cmd_output` method also accepts several keyword parameters to control t
     def add_cmd_output(self, exe, suggest_filename=None,
                        root_symlink=None, timeout=300,
                        runat=None):
-        """Run a program and collect the output"""
+        """Run a program or list of programs and collect the output"""
 
 ```
 
@@ -90,14 +92,6 @@ A symbolic link to the collected file from the report's root directory can be re
 The `timeout` parameter sets a maximum time (in seconds) to wait for the child process to exit. After this time sos will abandon the child and continue with report generation.
 
 A directory may be specified via the `runat` program. The child will switch to this directory before executing the command.
-
-A simpler interface to allow several commands to be run with the same timeout and path also exists:
-
-```python
-    def add_cmd_outputs(self, cmds, timeout=300, runat=None):
-        """Run a list of programs and collect the output"""
-
-```
 
 
 ## Dependencies
