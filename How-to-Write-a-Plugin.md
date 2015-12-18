@@ -79,8 +79,8 @@ The `add_cmd_output` method also accepts several keyword parameters to control t
 
 ```python
     def add_cmd_output(self, exe, suggest_filename=None,
-                       root_symlink=None, timeout=300,
-                       runat=None):
+                       root_symlink=None, timeout=300, stderr=True,
+                       chroot=True, runat=None):
         """Run a program or list of programs and collect the output"""
 
 ```
@@ -90,6 +90,10 @@ Setting `suggest_filename` allows a plugin to override the default choice of fil
 A symbolic link to the collected file from the report's root directory can be requested using the `root_symlink` parameter.
 
 The `timeout` parameter sets a maximum time (in seconds) to wait for the child process to exit. After this time sos will abandon the child and continue with report generation.
+
+If the `stderr` parameter is `True` the stderr stream of the child process will be captured along with stdout; otherwise stderr is discarded.
+
+When the `chroot` parameter is `True` commands are executed in the configured system root directory (which may not be `/`). This parameter has no effect unless sos is running in a chrooted environment.
 
 A directory may be specified via the `runat` program. The child will switch to this directory before executing the command.
 
