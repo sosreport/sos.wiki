@@ -49,6 +49,8 @@ Date:   Mon Jun 2 15:27:10 2014 +0100
 + All pull requests should be against **master** branch
 + We avoid merge commits in master so branches may need to be rebased over the master-du-jour prior to merging
 + All unit tests must pass before the pull request is accepted.
+  + Testing for sos is automated - a Travis build is started for each pull request.
+  + To save time developers can enable [local hit test hooks](https://github.com/sosreport/sos/wiki/Using-git-hooks-to-automate-tests)
 + All commits **must** be accompanied by a `Signed-off-by: Firstname Lastname <email@example.com>`
   + `<email at example dot com>` and other obfuscations are fine too.
   + Use `git commit -s` to automatically add a Signed-off-by with your configured git user details.
