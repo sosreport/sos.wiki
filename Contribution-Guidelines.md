@@ -64,3 +64,9 @@ Date:   Mon Jun 2 15:27:10 2014 +0100
   + See the existing cases in `tests/` for examples 
 
  [0]: http://nvie.com/posts/a-successful-git-branching-model/
+
+## Maintainers
+
+The sosreport team follows a 2 person review process. When a pull request comes in it will be assigned reviewers from the sosreport team. Both reviewers must approve the pull request before a merge can take place.
+
+The previous usage of the labels **Needs Second ACK** and **ACK ready for merge** will be deprecated in favor of using GitHub's builtin review functionality. The additional labels such as **Needs DCO** will continue to be used to provide additional context to the pull requests.
