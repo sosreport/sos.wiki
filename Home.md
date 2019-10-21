@@ -1,3 +1,19 @@
+SoS (also referred to as sosreport) is an extensible, portable, support data collection tool primarily aimed at Linux distributions and other UNIX-like operating systems.  SoS operates on the concepts of plugins, one for each area or subsystem that you want to collect data from.  By default, plugins are dynamically run based on conditions on the system it's running on.  Currently sosreport is only designed to be run as root.
+
+Plugins can run based on:
+ * Installed packages (generally recommended method)
+ * Certain files existing 
+ * Commands existing in PATH
+
+Each plugin can specify
+ * Files to collect
+ * Commands to run
+ * Journal logs to collect
+
+Confidentiality Protections
+ * will attempt to sanitize passwords from the system that it knows about.
+ * provides the ability to disable certain plugins (-n flag)
+
 # For Users
 
 ## Running sos
@@ -77,11 +93,34 @@ Please send this file to your support representative.
 [bmr@hex ~]$  
 ```
 
-Most plugins require root privileges. An effort is underway to make a subset of plugins functional for normal users (see [Issue #298](https://github.com/sosreport/sos/issues/298) and [Issue #164](https://github.com/sosreport/sos/issues/164)).
-
 Manual pages:
 + [sosreport.1](https://github.com/sosreport/sos/wiki/sosreport.1)
 + [sos.conf.5](https://github.com/sosreport/sos/wiki/sos.conf.5)
+
+## Can I see what it is collecting?
+Just extract the archive and take a look or use the --build flag to not make an archive and leave the temporary directory.
+
+You can get an overview by looking at the sos_reports/sos.txt and sos_reports/sos.html. Using sos.html allows you to click on the file in one click.
+
+For example apparmor plugin has:
+```
+apparmor
+========================================================================
+-  commands executed:
+  * apparmor_status
+  * ls -alh /etc/apparmor.d/abstractions
+  * ls -alh /etc/apparmor.d/libvirt
+-  files copied:
+  * /etc/apparmor.d/usr.sbin.cups-browsed
+  * /etc/apparmor.d/disable/usr.bin.firefox
+  * /etc/apparmor.d/usr.bin.firefox
+  * /etc/apparmor.d/snap.core.4917.usr.lib.snapd.snap-confine
+  * /etc/apparmor.d/nvidia_modprobe
+  * /etc/apparmor.d/usr.sbin.tcpdump
+  * /etc/apparmor.d/usr.bin.firefox
+  * /etc/apparmor.d/tunables/securityfs
+```
+The logs plugin captures logs from /var/log/, journal logs (puts them in sos_commands/logs),  and r/syslog config files.
 
 # For Developers
 
