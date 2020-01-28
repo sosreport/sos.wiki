@@ -2,14 +2,13 @@
 Plugins live in the sos.plugins package. This is the first place that a proper python package exists on the python path (e.g. ./sos/plugins)
 
 ## The bare minimum
-Essentially you need to create a class that inherits from `Plugin` and at least one of the provided tagging superclasses.
+Essentially you need to create a class that inherits from `Plugin` and at least one of the provided tagging superclasses - which generally define what distro this plugin should run under (RedHatPlugin, DebianPlugin, UbuntuPlugin).
 
 ```python
-from sos.plugins import Plugin, RedHatPlugin
+from sos.plugins import Plugin, RedHatPlugin, DebianPlugin, UbuntuPlugin
 
-class MyPlugin(Plugin, RedHatPlugin):
+class Auditd(Plugin, RedHatPlugin, DebianPlugin, UbuntuPlugin):
     pass
-
 ```
 
 ## Let's copy some stuff
