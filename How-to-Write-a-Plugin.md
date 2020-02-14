@@ -8,8 +8,12 @@ Essentially you need to create a class that inherits from `Plugin` and at least 
 from sos.plugins import Plugin, RedHatPlugin, DebianPlugin, UbuntuPlugin
 
 class Auditd(Plugin, RedHatPlugin, DebianPlugin, UbuntuPlugin):
+    """Audit daemon
+    """
     pass
 ```
+
+You must set a class docstring (the triple-quoted string immediately following the `class` line) as this text will be presented to the user in the output of the `sosreport --list-plugins` command.
 
 ## Let's copy some stuff
 In order for a plugin to actually do any work one of the hook methods must be defined. The `setup` hook is called during normal collection on every enabled plugin.
