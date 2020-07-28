@@ -148,20 +148,25 @@ class DepTest(Plugin, RedHatPlugin):
 
 ```
 
-## Run as a Regular User
+## Add plugin options
 
-Most plugins require super user access to perform their tasks. However, certain plugins may not have this requirement. If your plugin does not need root access then you can set a class-level variable `requires_root` to `False`.
+Exercept from podman plugin
 
-```python
-from sos.plugins import Plugin, IndependentPlugin
+```option_list = [
+        ("all", "enable capture for all containers, even containers "
+            "that have terminated", 'fast', False),
+        ("logs", "capture logs for running containers",
+            'fast', False),
+        ("size", "capture image sizes for podman ps", 'slow', False)
+    ]```
 
-class MyPlugin(Plugin, IndependentPlugin):
+def setup(self):
+       ....
+        # separately grab ps -s as this can take a *very* long time
+        if self.get_option('size'):
+            self.add_cmd_output('podman ps -as')
 
-    requires_root = False
-
-    def setup(self):
-        pass
-
+        ])
 ```
 
 ## Cross Platform Plugins
