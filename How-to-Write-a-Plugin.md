@@ -18,20 +18,15 @@ Short_desc will be presented to the user in the output of the `sos report --list
 In order for a plugin to actually do any work one of the hook methods must be defined. The `setup` hook is called during normal collection on every enabled plugin.
 
 ```python
-from sos.plugins import Plugin, RedHatPlugin
-
-class CopyTest(Plugin, RedHatPlugin):
-    """This plugin copies some stuff"""
-
     def setup(self):
         self.add_copy_spec([
-            "/path/to/something/interesting",
-            "/path/to/something/else/interesting",
+            "/proc/cpuinfo",
+            "/sys/devices/system/cpu"
         ])
 
 ```
 
-The above will copy the two files specified in the `add_copy_spec` method to the final archive.
+The above will copy the /proc/cpuinfo file, but for /sys/devices/system/cpu it will copy that entire directory.
 
 If you only need to add a single file you can call the `add_copy_spec` method instead:
 
@@ -57,17 +52,30 @@ A final version allows optional size-limiting and 'tailing' of files to limit th
 If you wish to collect the output of a program as part of your collection process call the `add_cmd_output` method:
 
 ```python
-from sos.plugins import Plugin, RedHatPlugin
+from sos.report.plugins import Plugin, IndependentPlugin
 
-class CopyTest(Plugin, RedHatPlugin):
-    """This plugin copies some stuff"""
+class Processor(Plugin, IndependentPlugin):
+    short_desc = 'CPU information'
 
     def setup(self):
-        self.add_cmd_output("bin -v")
+        self.add_cmd_output([
+            "lscpu",
+            "cpupower info"
+        ])
+
+    def setup(self):
+        
 
 ```
 
-Like `add_copy_spec` the `add_cmd_output` method will also accept a list of programs to run. In this case any other parameters provided to the method will be applied to every program in the list. Note that if using the `root_symlink` parameter only a single command is supported.
+You can also run a single program with
+```
+python
+self.add_cmd_output("bin -v")
+
+```
+
+In this case any other parameters provided to the method will be applied to every program in the list. Note that if using the `root_symlink` parameter only a single command is supported.
 
 The `add_cmd_output` method will execute it's argument without a shell using the PATH specified by the active policy. There is normally no need to specify an absolute path. If you need to use shell syntax this can be done by calling `sh -c "<command string>"`.
 
@@ -105,19 +113,13 @@ A directory may be specified via the `runat` program. The child will switch to t
 You can inform sosreport that your plugin should only run when certain conditions are met. The default behavior checks for the presence of files or packages specified in the plugin class. More complex checks can be implemented by overriding the `check_enabled` method of the base `Plugin` class. 
 
 ```python
-from sos.plugins import Plugin, RedHatPlugin
+from sos.report.plugins import Plugin, IndependentPlugin
 
-class DepTest(Plugin, RedHatPlugin):
-    """This plugin depends on a file or package"""
+class Processor(Plugin, IndependentPlugin):
+    short_desc = 'CPU information'
 
-    files = ('/path/to/file/I/need',)
-    packages = ('name-of-package',)
-
-    def setup(self):
-        self.add_copy_spec([
-            "/path/to/something",
-            "/path/to/something/else",
-        ])
+    files = ('/proc/cpuinfo',)
+    packages = ('cpufreq-utils', 'cpuid')
 
 ```
 
@@ -168,17 +170,18 @@ def setup(self):
         ])
 ```
 
-## Cross Platform Plugins
+## OS Specific Plugins
 
-If your plugin needs to run on multiple platforms you can do that a couple ways. If the rules for collection are the same on every platform (like for say JBOSS) then subclassing `IndependentPlugin` is all you really need to do:
+If your plugin is only relevant for a specific OS then you should subclass that OS or OSes. You can still have dependency checks as well.
 
 ```python
-from sos.plugins import Plugin, IndependentPlugin
+from sos.report.plugins import Plugin, RedHatPlugin, DebianPlugin, UbuntuPlugin
 
-class MyPlugin(Plugin, IndependentPlugin):
 
-    def setup(self):
-        pass # do stuff
+class NfsGanesha(Plugin, RedHatPlugin, DebianPlugin, UbuntuPlugin):
+
+    short_desc = 'NFS-Ganesha file server information'
+
 
 ```
 
