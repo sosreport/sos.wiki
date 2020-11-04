@@ -1,19 +1,18 @@
 ## Where do they go?
-Plugins live in the sos.plugins package. This is the first place that a proper python package exists on the python path (e.g. ./sos/plugins)
+Plugins live in the sos.plugins package. This is the first place that a proper python package exists on the python path (e.g. ./sos/report/plugins)
 
 ## The bare minimum
-Essentially you need to create a class that inherits from `Plugin` and at least one of the provided tagging superclasses - which generally define what distro this plugin should run under (RedHatPlugin, DebianPlugin, UbuntuPlugin).
+Create a generic plugin that runs everywhere.
 
 ```python
-from sos.plugins import Plugin, RedHatPlugin, DebianPlugin, UbuntuPlugin
+from sos.report.plugins import Plugin, IndependentPlugin
 
-class Auditd(Plugin, RedHatPlugin, DebianPlugin, UbuntuPlugin):
-    """Audit daemon
-    """
+class Processor(Plugin, IndependentPlugin):
+    short_desc = 'CPU information'
     pass
 ```
 
-You must set a class docstring (the triple-quoted string immediately following the `class` line) as this text will be presented to the user in the output of the `sosreport --list-plugins` command.
+Short_desc will be presented to the user in the output of the `sos report --list-plugins` command.
 
 ## Let's copy some stuff
 In order for a plugin to actually do any work one of the hook methods must be defined. The `setup` hook is called during normal collection on every enabled plugin.
