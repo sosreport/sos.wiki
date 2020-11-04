@@ -62,10 +62,7 @@ class Processor(Plugin, IndependentPlugin):
             "lscpu",
             "cpupower info"
         ])
-
-    def setup(self):
         
-
 ```
 
 You can also run a single program with
