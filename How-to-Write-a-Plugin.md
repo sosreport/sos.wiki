@@ -1,5 +1,10 @@
+## What are SoS plugins?
+The `report` functionality of sos is based on plugins that typically represent a specific component or product; E.G. the kernel, filesystems, oVirt, etc...
+
+When `report` runs, it will first look to see which plugins exist and which of those should be enabled. Only plugins that pass an enablement check for the specific host sos is being run on are executed. A plugin should capture unique information for the component or product it is written for (i.e. two plugins should not collect the same data bits).
+
 ## Where do they go?
-Plugins live in the sos.plugins package. This is the first place that a proper python package exists on the python path (e.g. ./sos/report/plugins)
+Plugins live in the `sos.report.plugins package`. This is the first place that a proper python package exists on the python path (e.g. ./sos/report/plugins)
 
 ## The bare minimum
 Create a generic plugin that runs everywhere.
@@ -12,10 +17,12 @@ class Processor(Plugin, IndependentPlugin):
     pass
 ```
 
-Short_desc will be presented to the user in the output of the `sos report --list-plugins` command.
+`short_desc` will be presented to the user in the output of the `sos report --list-plugins` command.
+
+The `IndependentPlugin` subclass is used to enable a plugin for _all_ distributions that sos currently supports. More on this later on.
 
 ## Let's copy some stuff
-In order for a plugin to actually do any work one of the hook methods must be defined. The `setup` hook is called during normal collection on every enabled plugin.
+In order for a plugin to actually do any work one of the hook methods must be defined. The `setup` method is called during normal collection on every enabled plugin.
 
 ```python
     def setup(self):
@@ -26,9 +33,9 @@ In order for a plugin to actually do any work one of the hook methods must be de
 
 ```
 
-The above will copy the /proc/cpuinfo file, but for /sys/devices/system/cpu it will copy that entire directory.
+The above will copy the `/proc/cpuinfo` file, but for `/sys/devices/system/cpu` it will copy that entire directory.
 
-If you only need to add a single file you can call the `add_copy_spec` method instead:
+If you only need to add a single file you can call the `add_copy_spec` method with a single string instead.
 
 ```python
     def setup(self):
@@ -36,16 +43,23 @@ If you only need to add a single file you can call the `add_copy_spec` method in
 
 ```
 
-A final version allows optional size-limiting and 'tailing' of files to limit the final report size. Currently this method should only be used for single files or globs that expand to a list of files; size-limiting is not applied to directories added recursively via this method. The `tailit` option should only be used with line formatted text data; attempting to use this option with binary files will lead to unpredictable results.
+The `add_copy_spec` method accepts several optional parameters, that may affect which files get collected and how many (or how large) files get copied:
 
 ```python
-    def add_copy_spec_limit(self, copyspec, sizelimit=None, tailit=True):
-        """Add a file or glob but limit it to sizelimit megabytes. If fname is
-        a single file the file will be tailed to meet sizelimit. If the first
-        file in a glob is too large it will be tailed to meet the sizelimit.
-        """
-
+    def add_copy_spec(self, copyspecs, sizelimit=None, maxage=None,
+                      tailit=True, pred=None, tags=[]):
 ```
+
+`copyspecs` whether a single string or a list of strings, accepts globs to match multiple files on the filesystem. The `sizelimit` parameters limits the maximum amount of data that will be copied on a per-copyspec basis. For example, assuming a 25MB sizelimit, the following would collect a maximum of 25MB from `/var/log/messages` _and_ another 25MB from `/var/log/secure`:
+
+```python
+    def add_copy_spec([
+        '/var/log/messages',
+        '/var/log/secure'
+    ])
+```
+
+If `sizelimit` is hit, sos will tail the last X bytes of the file where X is the set `sizelimit` minus any already collected content.
 
 ## I want to run a program too
 
@@ -65,32 +79,17 @@ class Processor(Plugin, IndependentPlugin):
         
 ```
 
-You can also run a single program with
-```
-python
-self.add_cmd_output("bin -v")
-
-```
-
-In this case any other parameters provided to the method will be applied to every program in the list. Note that if using the `root_symlink` parameter only a single command is supported.
-
-The `add_cmd_output` method will execute it's argument without a shell using the PATH specified by the active policy. There is normally no need to specify an absolute path. If you need to use shell syntax this can be done by calling `sh -c "<command string>"`.
-
-The output of the command will be added to the report archive under `sos_commands/plugin_name/mangled_command_name`. Mangling converts spaces to underscores and removes other characters that are illegal or problematic in path names.
-
-Additionally, the command will be added to the report index automatically.
-
-Attempting to run a command that isn't installed is not treated as an error (but errors produced by commands that are found are logged) - it's fine to go ahead and speculatively try commands in a plugin without explicitly checking for their presence.
-
-The `add_cmd_output` method also accepts several keyword parameters to control the collection process:
+Like `add_copy_spec`, `add_cmd_output` accepts either a list of strings or a single string. Also like `add_copy_spec`, this method provides for several optional ways to modify how command output gets collected and saved:
 
 ```python
-    def add_cmd_output(self, exe, suggest_filename=None,
-                       root_symlink=None, timeout=300, stderr=True,
-                       chroot=True, runat=None):
-        """Run a program or list of programs and collect the output"""
-
+    def add_cmd_output(self, cmds, suggest_filename=None,
+                       root_symlink=None, timeout=cmd_timeout, stderr=True,
+                       chroot=True, runat=None, env=None, binary=False,
+                       sizelimit=None, pred=None, subdir=None,
+                       changes=False, foreground=False, tags=[]):
 ```
+
+Generally speaking, most commands will be called without providing any of the optional parameters. However, several of the more commonly used parameters are as follows:
 
 Setting `suggest_filename` allows a plugin to override the default choice of file name in the report archive.
 
@@ -102,12 +101,44 @@ If the `stderr` parameter is `True` the stderr stream of the child process will 
 
 When the `chroot` parameter is `True` commands are executed in the configured system root directory (which may not be `/`). This parameter has no effect unless sos is running in a chrooted environment.
 
+The `sizelimit` parameter limits the amount of output collected, in MB. The default is 25MB.
+
 A directory may be specified via the `runat` program. The child will switch to this directory before executing the command.
 
+Any parameters provided to the method will be applied to every program in the list. Note that if using the `root_symlink` or `suggest_filename` parameter only a single command is supported.
+
+The `add_cmd_output` method will execute it's argument without a shell using the PATH specified by the active policy. There is normally no need to specify an absolute path. If you need to use shell syntax this can be done by calling `sh -c "<command string>"`.
+
+The output of the command will be added to the report archive under `sos_commands/plugin_name/mangled_command_name`. Mangling converts spaces to underscores and removes other characters that are illegal or problematic in path names.
+
+Additionally, the command will be added to the report index and manifest automatically.
+
+Attempting to run a command that isn't installed is not treated as an error (but errors produced by commands that are found are logged) - it's fine to go ahead and speculatively try commands in a plugin without explicitly checking for their presence.
+
+
+## I want to run a program, then iterate over its results with another program
+A not-uncommon scenario with plugins is that you want to use output from one command to determine another set of commands to run. For example, getting a list of network interfaces and then using that information to get detailed information on each interface.
+
+The `podman` plugin is a great example of this:
+
+```python
+        pnets = self.collect_cmd_output('podman network ls')
+        if pnets['status'] == 0:
+            nets = [pn.split()[0] for pn in pnets['output'].splitlines()[1:]]
+            self.add_cmd_output([
+                "podman network inspect %s" % net for net in nets
+            ], subdir='networks')
+```
+
+Here, we call `collect_cmd_output` to get a listing of podman networks. This method will run immediately, save the output to the archive just like `add_cmd_output` does, and also return that output in a dict.
+
+Once the command has returned, we check to make sure its exit code was `0`, meaning a successful execution. The command output is accessible via the `output` key for the dict. This then makes it trivial to iterate over the output, and make successive `add_cmd_output` calls for each network listed.
+
+If you do not want the output to be saved to the archive, and instead just need to grok the output for actually useful calls, then use `exec_cmd` instead of `collect_cmd_output`.
 
 ## Dependencies
 
-You can inform sosreport that your plugin should only run when certain conditions are met. The default behavior checks for the presence of files or packages specified in the plugin class. More complex checks can be implemented by overriding the `check_enabled` method of the base `Plugin` class. 
+You can inform sos that your plugin should only run when certain conditions are met. The default behavior checks for the presence of files or packages specified in the plugin class. More complex checks can be implemented by overriding the `check_enabled` method of the base `Plugin` class. 
 
 ```python
 from sos.report.plugins import Plugin, IndependentPlugin
@@ -125,7 +156,7 @@ class Processor(Plugin, IndependentPlugin):
 Be aware that if *any* of the files or packages are found then the plugin will attempt to run. If you need to ensure that multiple files are in place or multiple packages are in place then you will want to implement your own `check_enabled` method.
 
 ```python
-from sos.plugins import Plugin, RedHatPlugin
+from sos.report.plugins import Plugin, RedHatPlugin
 from os.path import exists
 
 class DepTest(Plugin, RedHatPlugin):
@@ -148,9 +179,10 @@ class DepTest(Plugin, RedHatPlugin):
 
 ## Add plugin options
 
-Exercept from podman plugin
+Excerpt from the `podman` plugin
 
-```option_list = [
+```python
+option_list = [
         ("all", "enable capture for all containers, even containers "
             "that have terminated", 'fast', False),
         ("logs", "capture logs for running containers",
@@ -168,19 +200,9 @@ def setup(self):
 ```
 
 ## OS Specific Plugins
+Plugins use a "tagging" class concept for enabling a plugin for specific OSes/distributions.
 
-If your plugin is only relevant for a specific OS then you should subclass that OS or OSes. You can still have dependency checks as well.
-
-```python
-from sos.report.plugins import Plugin, RedHatPlugin, DebianPlugin, UbuntuPlugin
-
-
-class NfsGanesha(Plugin, RedHatPlugin, DebianPlugin, UbuntuPlugin):
-
-    short_desc = 'NFS-Ganesha file server information'
-
-
-```
+As mentioned earlier, if your plugin can be run the exact same on all supported distributions, import `IndependentPlugin` and subclass it in your plugin.
 
 However, if you need to do different things on different platforms you need to define one plugin per platform, like so:
 
@@ -235,6 +257,29 @@ class MyDebianPlugin(MyPlugin, DebianPlugin):
 ```
 
 Note how the *leaf* classes are still the only ones that subclass things like `RedHatPlugin` and `DebianPlugin`. This ensures that your shared plugin class does not get run as a plugin on its own. Note that for this scheme to work correctly it's important for the leaf classes to use appropriate `super(MySuperClass, self).method()` calls in order to properly inherit the generic plugin's behavior (unless intentionally overriding an entire method).
+
+*Note: If _any_ of the distributions for your plugin need a separate distro-specific class, then you _cannot_ use `IndependentPlugin` and must explicitly subclass each distribution your plugin should support*
+
+
+## Gating command or file collection
+There may be times when you want a plugin to only perform a collection when certain criteria is met. For example, collecting certain information in the `networking` plugin may inadvertently load kernel modules. SoS is committed to making no changes to the host system during collection, so we would only want those collections to run if those kernel modules are already loaded.
+
+For this, SoS uses predicates. Predicates may be passed to either `add_copy_spec` or `add_cmd_output` via the `pred=` kwarg. This predicate will then be evaluated to either `True` or `False` before attempting the collection. If the predicate evaluates `False`, the collection is skipped.
+
+Here is an example of a predicate from the `networking` plugin:
+
+```python
+from sos.report.plugins import SoSPredicate
+
+[...]
+    ip_macsec_show_cmd = "ip -s macsec show"
+    macsec_pred = SoSPredicate(self, kmods=['macsec'])
+    self.add_cmd_output(ip_macsec_show_cmd, pred=macsec_pred, changes=True)
+```
+
+In this example, we define a predicate that requires the `macsec` kernel module to be loaded. We then pass the predicate to `add_cmd_output`, ensuring that `ip -s macsec show` command will only be run if that module is loaded.
+
+Predicates currently support testing for kernel modules, services running, packages being installed, system architecture, and substrings existing within command output.
 
 ## Things to remember
 
