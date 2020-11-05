@@ -280,11 +280,3 @@ from sos.report.plugins import SoSPredicate
 In this example, we define a predicate that requires the `macsec` kernel module to be loaded. We then pass the predicate to `add_cmd_output`, ensuring that `ip -s macsec show` command will only be run if that module is loaded.
 
 Predicates currently support testing for kernel modules, services running, packages being installed, system architecture, and substrings existing within command output.
-
-## Things to remember
-
-If unicode characters are included in the source of your plugin commonly seen with a person's name in the copyright. Python 2 will require adding the following to the code somewhere near the top:
-
-```
-# -*- coding: utf8 -*-
-```
