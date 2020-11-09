@@ -233,7 +233,7 @@ The default check to see if a runtime is in use, is simply if the binary exists 
             self.active = True
             return True
         return False
-```python
+```
 
 
 Policies will load _all_ runtimes found on the system when sos initializes, however the runtime it defaults to can be controlled via the `default_container_runtime` attribute which currently defaults to `docker`. Simply override this attribute in your policy to change the default runtime.
