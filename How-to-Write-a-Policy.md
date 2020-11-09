@@ -176,3 +176,66 @@ class PackageManager(object):
         name = "-".join(fields[:-3])
         return (name, version, release, arch)
 ```
+
+## Container Runtimes
+
+Policies in sos support discovery and use of abstracted container runtimes to interact with containers that may be running on the system. This in turn allows plugins to consistently discover and execute commands for/inside containers.
+
+```python
+class ContainerRuntime(object):
+    """Encapsulates a container runtime that provides the ability to plugins to
+    check runtime status, check for the presence of specific containers, and
+    to format commands to run in those containers
+
+    :param policy: The loaded policy for the system
+    :type policy: ``Policy()``
+
+    :cvar name: The name of the container runtime, e.g. 'podman'
+    :vartype name: ``str``
+
+    :cvar containers: A list of containers known to the runtime
+    :vartype containers: ``list``
+
+    :cvar images: A list of images known to the runtime
+    :vartype images: ``list``
+
+    :cvar binary: The binary command to run for the runtime, must exit within
+                  $PATH
+    :vartype binary: ``str``
+    """
+
+    name = 'Undefined'
+    containers = []
+    images = []
+    volumes = []
+    binary = ''
+    active = False
+```
+
+As of this writing, there is support for `docker` and `podman` runtimes. New container runtimes can be built off of the base `ContainerRuntime` class, and assuming the runtimes are OCI compliant, are trivial to introduce. For example, the `podman` runtime only needs to specify the name of the runtime, and the name of the binary used to execute runtime commands (e.g. `podman ls`). In this case, as with docker, the name and binary are the same:
+
+```python
+class PodmanContainerRuntime(ContainerRuntime):
+    """Runtime class to use for systems running Podman"""
+
+    name = 'podman'
+    binary = 'podman'
+```
+
+The default check to see if a runtime is in use, is simply if the binary exists on the system. If you need to implement a `ContainerRuntime` that needs a more comprehensive check, override the `check_is_active()` method, as we do with `docker` which also must have a daemon running:
+
+```python
+    def check_is_active(self):
+        # the daemon must be running
+        if (is_executable('docker') and
+                (self.policy.init_system.is_running('docker') or
+                 self.policy.init_system.is_running('snap.docker.dockerd'))):
+            self.active = True
+            return True
+        return False
+```python
+
+
+Policies will load _all_ runtimes found on the system when sos initializes, however the runtime it defaults to can be controlled via the `default_container_runtime` attribute which currently defaults to `docker`. Simply override this attribute in your policy to change the default runtime.
+
+The default runtime comes into play in plugins, when containers can be queried and have commands executed within them. All the container methods support a `runtime` parameter allowing plugin authors to be sure of where the data they're requesting comes from. If `runtime` is not set in the calls, it defaults to the default runtime for the policy (or, the only active runtime if only one is discovered during initialization).
