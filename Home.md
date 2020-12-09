@@ -1,4 +1,12 @@
-SoS (also referred to as sosreport) is an extensible, portable, support data collection tool primarily aimed at Linux distributions and other UNIX-like operating systems.  SoS operates on the concepts of plugins, one for each area or subsystem that you want to collect data from.  By default, plugins are dynamically run based on conditions on the system it's running on.  Currently sosreport is only designed to be run as root.
+SoS (also referred to as sosreport) is an extensible, portable, support data collection tool primarily aimed at Linux distributions and other UNIX-like operating systems.
+
+SoS has several functionalities built into it:
+ * `report` serves to collect diagnostic data for review by support engineers/sysadmins
+ * `collect` allows users to collect a `report` from multi nodes, presumably a cluster of some sort
+ * `clean` allows users to consistently obfuscate sensitive data such as networking information from generated reports
+
+## Report
+`sos report` operates on the concepts of plugins, one for each area or subsystem that you want to collect data from.  By default, plugins are dynamically run based on conditions on the system it's running on.  Currently `sos report` is only designed to be run as root.
 
 Plugins can run based on:
  * Installed packages (generally recommended method)
@@ -11,24 +19,49 @@ Each plugin can specify
  * Journal logs to collect
 
 Confidentiality Protections
- * will attempt to sanitize passwords from the system that it knows about.
+ * will attempt to sanitize passwords from the system that it knows about
  * provides the ability to disable certain plugins (-n flag)
+
+## Collect
+`sos collect` uses the concept of cluster profiles, similar in design to report plugins, to identify what type of clustering technology is used on a given system and to then enumerate the other systems that makes up the cluster.
+
+From there, SoS will connect to each remote node via SSH, generate a report on that node, and then copy it back to the user's system that `sos collect` was run from.
+
+Currently supported cluster types include:
+ * Pacemaker
+ * oVirt (RHV)
+ * Community Kubernetes
+ * OpenShift v3
+ * Red Hat Satellite
+
+Users may also specify an arbitrary set of nodes to collect from. 
+
+## Clean
+`sos clean` aims to obfuscate potentially sensitive information from reports. It may be run either during the generating of a report via the `sos report --clean` option, or may be run after the fact directly.
+
+Types of information currently obfuscated by clean incldues:
+ * IPv4 addresses and networks (with network topologies retained)
+ * MAC addresses
+ * Hostnames
+ * Usernames
+ * User-provided keywords
+
 
 # For Users
 
-## Running sos
+## Running a report
 
-+ To get a full listing of options for sosreport run the following: `sosreport -h`
-+ To get a full listing of available plugins and their options run the following: `sosreport -l`
++ To get a full listing of options for sosreport run the following: `sos report -h`
++ To get a full listing of available plugins and their options run the following: `sos report -l`
 + For most situations it's best to run sos with the default set of plugins enabled:
 
 ```
-[bmr@hex ~]$ sudo sosreport
-sosreport (version 3.2)
+[jake@terra sos]$ sudo sos report
+
+sosreport (version 4.0)
 
 This command will collect system configuration and diagnostic
-information from this Fedora system. An archive containing the collected
-information will be generated in /var/tmp.
+information from this Fedora system.
 
 For more information on the Fedora Project visit:
 
@@ -40,19 +73,20 @@ passed to any third party.
 
 No changes will be made to system configuration.
 
+
 Press ENTER to continue, or CTRL-C to quit.
+
 ```
 
 If you don't want to be prompted for information while sos runs use batch mode:
 
 ```
-[bmr@hex ~]$ sudo sosreport --batch
+[jake@terra sos]$ sudo ./bin/sos report --batch
 
-sosreport (version 3.2)
+sosreport (version 4.0)
 
 This command will collect system configuration and diagnostic
-information from this Fedora system. An archive containing the collected
-information will be generated in /var/tmp.
+information from this Fedora system.
 
 For more information on the Fedora Project visit:
 
@@ -65,37 +99,36 @@ passed to any third party.
 No changes will be made to system configuration.
 
 
+
  Setting up archive ...
  Setting up plugins ...
- Running plugins. Please wait ...
 
-  Running 1/80: acpid...        
-  Running 2/80: anaconda...        
-  Running 3/80: anacron...        
-  Running 4/80: ata...        
-  Running 5/80: auditd...        
-  Running 6/80: block...   
+  Starting 1/117 abrt            [Running: abrt]
+  Starting 2/117 alternatives    [Running: abrt alternatives]
+  Starting 3/117 anaconda        [Running: abrt alternatives anaconda]
+  Starting 4/117 anacron         [Running: abrt alternatives anaconda anacron]
+  Starting 5/117 apache          [Running: abrt alternatives anaconda apache]
+  Starting 6/117 ata             [Running: abrt alternatives apache ata]
 [...]
-  Running 77/80: x11...        
-  Running 78/80: xen...        
-  Running 79/80: xfs...        
-  Running 80/80: yum...        
+  Finishing plugins              [Running: process systemd yum]
+  Finishing plugins              [Running: process yum]
+  Finishing plugins              [Running: yum]
+
+  Finished running plugins
 
 Creating compressed archive...
 
 Your sosreport has been generated and saved in:
-  /var/tmp/sosreport-localhost.localdomain-20140624124103.tar.xz
+	/var/tmp/sosreport-terra-2020-12-09-curocll.tar.xz
 
-The checksum is: ec1a45543567b519d5fb6683d573143b
+ Size	28.26MiB
+ Owner	root
+ md5	556a72de9f9a4534c1b7c57f5219f099
 
 Please send this file to your support representative.
 
-[bmr@hex ~]$  
+[jake@terra sos]$
 ```
-
-Manual pages:
-+ [sosreport.1](https://github.com/sosreport/sos/wiki/sosreport.1)
-+ [sos.conf.5](https://github.com/sosreport/sos/wiki/sos.conf.5)
 
 ## Can I see what it is collecting?
 Just extract the archive and take a look or use the --build flag to not make an archive and leave the temporary directory.
@@ -120,7 +153,76 @@ apparmor
   * /etc/apparmor.d/usr.bin.firefox
   * /etc/apparmor.d/tunables/securityfs
 ```
-The logs plugin captures logs from /var/log/, journal logs (puts them in sos_commands/logs),  and r/syslog config files.
+
+A more detailed review can be done by looking at `sos_reports/manifest.json` which will record all copied files, commands run, the file locations in the archive of each, as well as a host of other metadata, for example:
+
+```
+{
+    "version": "4.0",
+    "cmdline": "report -o abrt --batch",
+    "start_time": "2020-12-09 10:15:45.035644",
+    "end_time": "2020-12-09 10:15:47.549699",
+    "run_time": "0:00:02.514055",
+    "compression": "auto",
+    "policy": "Fedora",
+    "components": {
+        "report": {
+[...]
+            "plugins": {
+                "abrt": {
+                    "start_time": "2020-12-09 15:17:26.988828",
+                    "end_time": "2020-12-09 15:17:27.156536",
+                    "run_time": "0:00:00.167708",
+                    "setup_start": "2020-12-09 15:16:57.748917",
+                    "setup_end": "2020-12-09 15:16:57.886188",
+                    "setup_time": "0:00:00.137271",
+                    "timeout_hit": false,
+                    "commands": [
+                        {
+                            "command": "abrt-cli",
+                            "parameters": [
+                                "list"
+                            ],
+                            "exec": "abrt-cli list",
+                            "filepath": "sos_commands/abrt/abrt-cli_list",
+                            "return_code": 0,
+                            "run_time": 0.13386058807373047,
+                            "tags": [
+                                "abrt-cli"
+                            ]
+                        },
+                        {
+                            "command": "abrt-cli",
+                            "parameters": [
+                                "status"
+                            ],
+                            "exec": "abrt-cli status",
+                            "filepath": "sos_commands/abrt/abrt-cli_status",
+                            "return_code": 0,
+                            "run_time": 0.11269283294677734,
+                            "tags": [
+                                "abrt-cli"
+                            ]
+                        }
+                    ],
+                    "files": [
+                        {
+                            "specification": "/etc/abrt/abrt.conf",
+                            "files_copied": [
+                                "etc/abrt/abrt.conf"
+                            ],
+                            "tags": [
+                                "abrt_conf"
+                            ]
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}
+
+```
 
 # For Developers
 
