@@ -81,7 +81,7 @@ Press ENTER to continue, or CTRL-C to quit.
 If you don't want to be prompted for information while sos runs use batch mode:
 
 ```
-[jake@terra sos]$ sudo ./bin/sos report --batch
+[jake@terra sos]$ sudo sos report --batch
 
 sosreport (version 4.0)
 
