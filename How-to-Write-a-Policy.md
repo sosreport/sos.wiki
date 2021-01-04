@@ -111,7 +111,7 @@ Be aware that if you wish to add a policy for a Linux-based operating system tha
  
 Package Manager abstractions are used to standardize how SoS policies obtain and provide package information from a host. At the time of this writing there are `PackageManager` classes for `rpm` and `dpkg`. To use one of these in a new policy, simply import it and assign the `package_manager` class variable to an instance of it:
 
-```
+```python
 from sos.policies.distros import LinuxPolicy
 from sos.policies.package_managers.rpm import RpmPackageManager
 
