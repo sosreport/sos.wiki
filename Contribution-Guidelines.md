@@ -55,6 +55,9 @@ Date:   Mon Jun 2 15:27:10 2014 +0100
   + `<email at example dot com>` and other obfuscations are fine too.
   + Use `git commit -s` to automatically add a Signed-off-by with your configured git user details.
 + Make sure you are following [pep8 style guidelines](http://www.python.org/dev/peps/pep-0008/)
++ All regex substitutions (i.e. `postproc()` obfuscations) must include an example in comments
+    + Required as of 4.1. Older regex substitutions may not have examples, but these should be updated over time.
+
 
 ### Optional but very helpful
 
