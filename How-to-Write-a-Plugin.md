@@ -199,6 +199,12 @@ def setup(self):
         ])
 ```
 
+As can be seen above, options are added to plugins via tuples of the form `(name, description, slow|fast, default)` being added to the `option_list` class attr. Then, later on the plugin may use `self.get_option(name)` to get the value of that option - either default or the value passed by `-k plugin.opt_name=value`.
+
+Because the argument handling for sos already uses logic around using a comma (`,`) as a separator for list values, plugin options that can take a list of values must use a non-comma delimiter. Recently the preferred approach is to use a colon (`:`) as the delimiter for values in a list for a plugin option.
+
+Value type handling is dependent upon the plugin.
+
 ## OS Specific Plugins
 Plugins use a "tagging" class concept for enabling a plugin for specific OSes/distributions.
 
