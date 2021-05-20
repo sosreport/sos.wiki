@@ -188,7 +188,7 @@ option_list = [
         ("logs", "capture logs for running containers",
             'fast', False),
         ("size", "capture image sizes for podman ps", 'slow', False)
-    ]```
+    ]
 
 def setup(self):
        ....
@@ -196,7 +196,6 @@ def setup(self):
         if self.get_option('size'):
             self.add_cmd_output('podman ps -as')
 
-        ])
 ```
 
 As can be seen above, options are added to plugins via tuples of the form `(name, description, slow|fast, default)` being added to the `option_list` class attr. Then, later on the plugin may use `self.get_option(name)` to get the value of that option - either default or the value passed by `-k plugin.opt_name=value`.
