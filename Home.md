@@ -2,7 +2,7 @@ SoS (also referred to as sosreport) is an extensible, portable, support data col
 
 SoS has several functionalities built into it:
  * `report` serves to collect diagnostic data for review by support engineers/sysadmins
- * `collect` allows users to collect a `report` from multi nodes, presumably a cluster of some sort
+ * `collect` allows users to collect a `report` from multiple nodes, presumably a cluster of some sort
  * `clean` allows users to consistently obfuscate sensitive data such as networking information from generated reports
 
 ## Report
