@@ -182,27 +182,33 @@ class DepTest(Plugin, RedHatPlugin):
 Excerpt from the `podman` plugin
 
 ```python
-option_list = [
-        ("all", "enable capture for all containers, even containers "
-            "that have terminated", 'fast', False),
-        ("logs", "capture logs for running containers",
-            'fast', False),
-        ("size", "capture image sizes for podman ps", 'slow', False)
+from sos.report.plugins import PluginOpt, Plugin
+
+class Podman(Plugin):
+    option_list = [
+        PluginOpt('all', default=False,
+                  desc='collect for all containers, even terminated ones'),
+        PluginOpt('logs', default=False,
+                  desc='collect stdout/stderr logs for containers'),
+        PluginOpt('size', default=False,
+                  desc='collect image sizes for podman ps')
     ]
 
-def setup(self):
-       ....
+    def setup(self):
+        ...
         # separately grab ps -s as this can take a *very* long time
         if self.get_option('size'):
             self.add_cmd_output('podman ps -as')
 
 ```
 
-As can be seen above, options are added to plugins via tuples of the form `(name, description, slow|fast, default)` being added to the `option_list` class attr. Then, later on the plugin may use `self.get_option(name)` to get the value of that option - either default or the value passed by `-k plugin.opt_name=value`.
+As can be seen above, options are added to plugins via `PluginOpt(name='undefined', default=None, desc='', long_desc='', val_type=None)` objects being added to the `option_list` class attr. Then, later on the plugin may use `self.get_option(name)` to get the value of that option - either default or the value passed by `-k plugin.opt_name=value`.
+
+`desc` will be the short description printed in `sos report -l` output. `long_desc` is for the moment unused, but planned to be referenced by the upcoming `sos help` subcommand to provide more context around plugin options.
 
 Because the argument handling for sos already uses logic around using a comma (`,`) as a separator for list values, plugin options that can take a list of values must use a non-comma delimiter. Recently the preferred approach is to use a colon (`:`) as the delimiter for values in a list for a plugin option.
 
-Value type handling is dependent upon the plugin.
+Value type handling is handled by the `PluginOpt` class. By default, the type accepted for a given option is determined by the type of the `default` value. If you need to override this, or accept multiple different types, specify those types in a list passed to `val_type` when creating the plugin option.
 
 ## OS Specific Plugins
 Plugins use a "tagging" class concept for enabling a plugin for specific OSes/distributions.
