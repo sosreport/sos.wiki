@@ -46,8 +46,8 @@ Date:   Mon Jun 2 15:27:10 2014 +0100
 ```
 + Each developer should fork sosreport into their accounts repository.
   + Not required, but advisable to use [feature/patch][0] branches when working with new code.
-+ All pull requests should be against **master** branch
-+ We avoid merge commits in master so branches may need to be rebased over the master-du-jour prior to merging
++ All pull requests should be against **main** branch
++ We avoid merge commits in main so branches may need to be rebased over the main-du-jour prior to merging
 + All unit tests must pass before the pull request is accepted.
   + Testing for sos is automated - a CirrusCI build is run for each pull request.
   + To save time developers can enable [local git test hooks](https://github.com/sosreport/sos/wiki/Using-git-hooks-to-automate-tests)
@@ -63,8 +63,8 @@ Date:   Mon Jun 2 15:27:10 2014 +0100
 
 + An sosreport archive generated using the changed code   
 + Any functional tests we should be aware of in order to verify the pull requests.
-+ Where possible a test case for the in-tree nosetest suite
-  + See the existing cases in `tests/` for examples 
++ Where possible a test case for the in-tree test suite. Unittests are currently run via nose, integration tests are run via avocado.
+  + See the existing cases in `tests/` for examples. 
 
  [0]: http://nvie.com/posts/a-successful-git-branching-model/
 
