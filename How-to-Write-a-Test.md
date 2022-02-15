@@ -37,8 +37,6 @@ To run the test suite manually, for stage 1, run the following from the git chec
 # PYTHONPATH=tests/ avocado run -t stageone tests/
 ```
 
-**Note**: currently avocado should not be used to run the stage 0 unittsts. If you omit `-t stageone`, expect failures to be reported from these unittests.
-
 If you are on a system that can withstand interim changes during the test suite, you can use `-t stagetwo` to run the stage 2 mocking tests. It is not recommended to run *both* stage 1 and stage 2 tests in the same invocation, as there is no guarantee of the order in which the individual tests will run.
 
 
