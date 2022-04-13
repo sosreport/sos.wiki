@@ -13,11 +13,21 @@ Create a generic plugin that runs everywhere.
 from sos.report.plugins import Plugin, IndependentPlugin
 
 class Processor(Plugin, IndependentPlugin):
+    """
+    This plugin will capture information about the physical CPU(s)
+    installed on the system.
+
+    Per-CPU information will be gathered from /sys/devices/system/cpu,
+    as well as output from commands such as lscpu, cpupower, cpuid, etc.
+    """
+
     short_desc = 'CPU information'
     pass
 ```
 
-`short_desc` will be presented to the user in the output of the `sos report --list-plugins` command.
+The plugin's docstring will be used for output along with `sos help report.plugins.$plugin`. This should be an informative description of the usecase of the plugin and an overview of what collections take place. You do not need to detail every collection made by the plugin.
+
+`short_desc` will be presented to the user in the output of the `sos report --list-plugins` command. This should be a very short description of the plugin's usecase.
 
 The `IndependentPlugin` subclass is used to enable a plugin for _all_ distributions that sos currently supports. More on this later on.
 
