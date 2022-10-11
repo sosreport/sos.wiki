@@ -146,6 +146,68 @@ Once the command has returned, we check to make sure its exit code was `0`, mean
 
 If you do not want the output to be saved to the archive, and instead just need to grok the output for actually useful calls, then use `exec_cmd` instead of `collect_cmd_output`.
 
+## How can I collect data that is not directly in a file or existing command output?
+
+Traditionally, sos plugins only executed existing commands or collected existing files from the host. However, the API has recently been expanded to allow plugin authors to perform "manual" collections - that is, write data to the report that is not directly the result of a command's output, or the contents of an already existing file.
+
+**Note:** this functionality is only available from sos-4.5 and later.
+
+To do these types of collections, plugin authors should define a `collect()` method within their plugin. This method will be executed during plugin collection, _after_ collections of files and command outputs have completed.
+
+In order to write data to the archive, plugins should use the `Plugin.collection_file()` method, which will yield an open file handler within the plugin's directory within the archive/temporary directory.
+
+For example, see the `process` plugin:
+
+```python
+import json
+import re
+
+from sos.report.plugins import Plugin, IndependentPlugin, PluginOpt
+
+
+class Process(Plugin, IndependentPlugin):
+
+    short_desc = 'process information'
+
+    plugin_name = 'process'
+    profiles = ('system',)
+
+[...]
+    def setup(self):
+[...]
+
+    def collect(self):
+        with self.collection_file('pids_to_packages.json') as pfile:
+            if not self.policy.package_manager.query_path_command:
+                pfile.write('Package manager not configured for path queries')
+                return
+            _ps = self.exec_cmd('ps --no-headers aex')
+            pidpkg = {}
+            paths = {}
+            if not _ps['status'] == 0:
+                pfile.write(f"Unable to get process list: {_ps['output']}")
+                return
+            for proc in _ps['output'].splitlines():
+                proc = proc.strip().split()
+                pid = proc[0]
+                path = proc[4]
+                if not self.path_exists(path):
+                    continue
+                if path not in paths:
+                    paths[path] = self.policy.package_manager.pkg_by_path(path)
+                pidpkg[pid] = {'path': path, 'package': paths[path]}
+
+            pfile.write(json.dumps(pidpkg, indent=4))
+
+```
+
+Using a `with` context manager for managing the collection file is best practice, as this ensures that the file is always properly closed, even in the event of a plugin timeout during `collect()` execution. The only **required** argument for this method is the name of the file you wish to write to.
+
+Within the body of the context manager is where the `process` plugin is generating the data to be written to the `sos_commands/process/pids_to_process.json`, and finally the data is written using the standard `write()` method.
+
+Note that for any contributions for such "manual" collections, the `collect()` method **must** be implemented in pure-python. No bash or similar shell scripting is allowed. If a collection needs to handle output from an existing command, but that output should not separately be recorded in the archive, authors should use the `Plugin.exec_cmd()` method to execute the command ad-hoc and get the command's output, as seen above.
+
+
 ## Dependencies
 
 You can inform sos that your plugin should only run when certain conditions are met. The default behavior checks for the presence of files or packages specified in the plugin class. More complex checks can be implemented by overriding the `check_enabled` method of the base `Plugin` class. 
