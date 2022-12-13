@@ -44,7 +44,7 @@ Date:   Mon Jun 2 15:27:10 2014 +0100
     
     Signed-off-by: Bryn M. Reeves <bmr@redhat.com>
 ```
-+ Each developer should fork sosreport into their accounts repository.
++ Each developer should fork sos into their accounts repository.
   + Not required, but advisable to use [feature/patch][0] branches when working with new code.
 + All pull requests should be against **main** branch
 + We avoid merge commits in main so branches may need to be rebased over the main-du-jour prior to merging
@@ -61,15 +61,44 @@ Date:   Mon Jun 2 15:27:10 2014 +0100
 
 ### Optional but very helpful
 
-+ An sosreport archive generated using the changed code   
++ An sos report archive generated using the changed code   
 + Any functional tests we should be aware of in order to verify the pull requests.
 + Where possible a test case for the in-tree test suite. Unittests are currently run via nose, integration tests are run via avocado.
   + See the existing cases in `tests/` for examples. 
 
  [0]: http://nvie.com/posts/a-successful-git-branching-model/
 
+
+## License Header and Copyright Assignment
+
+A header must be included in any new python source files that may be added to the project. This header is copied below for convenience, however any python file within the `sos/` directory can be referenced as well.
+
+```
+# This file is part of the sos project: https://github.com/sosreport/sos
+#
+# This copyrighted material is made available to anyone wishing to use,
+# modify, copy, or redistribute it subject to the terms and conditions of
+# version 2 of the GNU General Public License.
+#
+# See the LICENSE file in the source distribution for further information.
+``` 
+
+Like many open source projects, sos is distributed under the GPL. This can generally be understood to be a "[copyleft](https://en.wikipedia.org/wiki/Copyleft)" license. That being said, contributors will notice that (nearly) every source file within the project has a copyright line included with the license header.
+
+Going into depth about why this is the case is beyond the scope of this article, but suffice to say it is a requirement that any new source file contributed to the project that is included in packaged releases (in short, anything in the `bin/` or `sos/` directories) have a copyright line above the license header.
+
+In general, the format of this copyright line should be similar to the following:
+
+`# Copyright (C) <Year> <Company (optional)> <Contributor Name> <<Contributor Email>>`
+
+For example:
+
+`# Copyright 2022 Red Hat Inc., Jake Hunsaker <jhunsake@redhat.com>`
+
+The company assignment is optional and is determined by the individual making the contribution. If you are contributing to sos as part of a job function, consult with your legal team to decide if you need to assign it to your employer or not. If you are not making the contribution as part of a job function, feel free to omit any company assignment and simply include your name and email (using an email obfuscation as in commit messages is fine).
+
 ## Maintainers
 
-The sosreport team follows a 2 person review process. When a pull request comes in it will be assigned reviewers from the sosreport team. Both reviewers must approve the pull request before a merge can take place.
+The sos team follows a 2 person review process. When a pull request comes in it will be assigned reviewers from the sosreport team. Both reviewers must approve the pull request before a merge can take place.
 
 The previous usage of the labels **Needs Second ACK** and **ACK ready for merge** will be deprecated in favor of using GitHub's builtin review functionality. The additional labels such as **Needs DCO** will continue to be used to provide additional context to the pull requests.
