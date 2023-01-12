@@ -105,7 +105,7 @@ from sos_tests import StageTwoReportTest
 
 class FooTest(StageTwoReportTest):
 
-    files = ['/etc/foo/bar']
+    files = [('bar', '/etc/foo/bar')]
     packages = {'rhel': 'foobar'}
     install_plugins = ['foo']
 
@@ -121,9 +121,9 @@ class FooTest(StageTwoReportTest):
 
 There's a lot going on here, mostly with mocking. As stated above, Stage 2 tests will perform mocking operations *before* an sos command execution, and clean up that mocking once it is complete. Let's break this down:
 
-* `files` - This is a list of files that should be dropped on the test system's filesystem. The values refer to both the real filesystem location, and the location within sos' test_data directory. In this example, `tests/test_data/etc/foo/bar` would be placed in `/etc/foo/bar` on the system, creating any needed directories in the process. As part of this test, the test author would need to add the pertinent file to `tests/test_data/etc/foo/bar`.
+* `files` - This is a list of files that should be dropped on the test system's filesystem. The values of this list should be tuples, in the format of `(relative_src, absolute_dest)`. Meaning, files should be placed in the same (sub)dir as the test `.py` file. It is a good idea to create a subdirectory for each new stagetwo test, and place all mocked files therein.
 * `packages` - This dict defines the list of packages to be installed, and is distro-dependent. These packages will be installed on the test system before the test, and uninstalled after the test. For RH family systems, you only need to define `rhel`, `fedora`, or `centos` here and it will apply to all 3. In the rare event the package name differs between say `rhel` and `fedora`, simply define the right package name for each individually in this dict.
-* `install_plugins` - A list of "fake" plugins to install for the local sos branch in order to run the plugin for the test. If your test requires the use of a plugin that does not exist in sos (e.g. one used specifically to test sos functionality, like timeouts) you can include that plugin here. These plugins should be written to `tests/test_data/fake_plugins`, and the name(s) in this list should be the filename without the `.py` extention.
+* `install_plugins` - A list of "fake" plugins to install for the local sos branch in order to run the plugin for the test. If your test requires the use of a plugin that does not exist in sos (e.g. one used specifically to test sos functionality, like timeouts) you can include that plugin here. These plugins should be written to the same directory as the test file - ideally, in a dedicated subdir within the `tests/` tree, and the name(s) in this list should be the filename without the `.py` extention.
 
 
 ## My test only applies to a specific distribution, how do I prevent it from failing on other distributions?
