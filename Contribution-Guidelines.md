@@ -1,3 +1,22 @@
+## Code Requirements and Style Guidelines
+
++ **python-3.6** is the minimum python version target for sos. All code contributions **must** function on this version.
+    + This is due to downstream requirements for distributions that ship sos. We do not break supported downstreams.
+
++ Code contributions **must** adhere to PEP8 style guidelines. The `flake8` linter is used to ensure this compliance.
+    + Of particular note is nesting a list over multiple lines. Established sos-style is to indent the list contents with one item per line, with the opening and closing brackets in line with the calling method. For example:
+        ```python
+        self.add_copy_spec([
+            '/some/path/collection',
+            '/another/path/collection'
+        ])
+        ```
+        + This nesting style does not apply to parameters in method definitions.
+    + sos uses **spaces** for indentation with a tab-width of 4.
+
++ [Sphinx style](https://sphinx-rtd-tutorial.readthedocs.io/en/latest/docstrings.html) is **recommended** when writing docstrings, though this is not a hard requirement as long as the docstring content is clear and easily understandable.
++ f-strings are **recommended** for all string interpolation instead of `format()` or legacy string substitution approaches.
+
 ## Submitting Pull requests:
 
 + Commit messages should be split over multiple lines where necessary and are
@@ -60,11 +79,10 @@ Date:   Mon Jun 2 15:27:10 2014 +0100
 
 
 ### Optional but very helpful
-
-+ An sos report archive generated using the changed code   
+  
 + Any functional tests we should be aware of in order to verify the pull requests.
 + Where possible a test case for the in-tree test suite. Unittests are currently run via nose, integration tests are run via avocado.
-  + See the existing cases in `tests/` for examples. 
+  + See the existing cases in `tests/` for examples and [How to Write a Test](https://github.com/sosreport/sos/wiki/How-to-Write-a-Test) for an in-depth explanation. 
 
  [0]: http://nvie.com/posts/a-successful-git-branching-model/
 
@@ -93,7 +111,7 @@ In general, the format of this copyright line should be similar to the following
 
 For example:
 
-`# Copyright 2022 Red Hat Inc., Jake Hunsaker <jhunsake@redhat.com>`
+`# Copyright (C) 2022 Red Hat Inc., Jake Hunsaker <jhunsake@redhat.com>`
 
 The company assignment is optional and is determined by the individual making the contribution. If you are contributing to sos as part of a job function, consult with your legal team to decide if you need to assign it to your employer or not. If you are not making the contribution as part of a job function, feel free to omit any company assignment and simply include your name and email (using an email obfuscation as in commit messages is fine).
 
