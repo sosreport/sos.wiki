@@ -7,6 +7,9 @@ When `report` runs, it will first look to see which plugins exist and which of t
 Plugins live in the `sos.report.plugins package`. This is the first place that a proper python package exists on the python path (e.g. ./sos/report/plugins)
 
 ## The bare minimum
+
+Please review the [Contribution Guidelines](https://github.com/sosreport/sos/wiki/Contribution-Guidelines) first to understand code contribution requirements and the style guidelines sos has.
+
 Create a generic plugin that runs everywhere.
 
 ```python
@@ -22,7 +25,7 @@ class Processor(Plugin, IndependentPlugin):
     """
 
     short_desc = 'CPU information'
-    pass
+
 ```
 
 The plugin's docstring will be used for output along with `sos help report.plugins.$plugin`. This should be an informative description of the usecase of the plugin and an overview of what collections take place. You do not need to detail every collection made by the plugin.
