@@ -71,6 +71,8 @@ Date:   Mon Jun 2 15:27:10 2014 +0100
   + Testing for sos is automated - a CirrusCI build is run for each pull request.
   + To save time developers can enable [local git test hooks](https://github.com/sosreport/sos/wiki/Using-git-hooks-to-automate-tests)
 + All commits **must** be accompanied by a `Signed-off-by: Firstname Lastname <email@example.com>`
+  + This sign-off indicates that the contributor acknowledges/accepts/etc the [Developer Certificate of Origin (DCO)](https://developercertificate.org/).
+    + Effectively, you are saying "I am either the author of these changes or have the permission of the author and I am entitled to contribute these changes under the project license".
   + `<email at example dot com>` and other obfuscations are fine too.
   + Use `git commit -s` to automatically add a Signed-off-by with your configured git user details.
 + Make sure you are following [pep8 style guidelines](http://www.python.org/dev/peps/pep-0008/)
