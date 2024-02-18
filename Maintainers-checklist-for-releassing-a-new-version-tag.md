@@ -1,4 +1,4 @@
-(pending review)
+* ideally week before the planned release date, write a last call for merge requests that want to get into the release
 
 * check if latest commit does not break some tests
 
