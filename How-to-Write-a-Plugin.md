@@ -74,6 +74,32 @@ The `add_copy_spec` method accepts several optional parameters, that may affect 
 
 If `sizelimit` is hit, sos will tail the last X bytes of the file where X is the set `sizelimit` minus any already collected content.
 
+## How to prevent collecting passwords?
+
+To prevent confidential data leak from the system, secrets like passwords, keys,tokens etc. must be obfuscated. This is done within `postproc` method that allows cleaning secrets from collected files and commands outputs:
+
+```python
+    def postproc(self):
+        # from any /etc/tool/*conf files,
+        # find patterns like secret: .. or password: ..
+        # and replace the value by asterisks
+        self.do_path_regex_sub(
+            r"/etc/tool/(.*)\.conf$",
+            r"((secret|password)\:) (.*)",
+            r"\1 ********" 
+            )
+        # from the output of "command --with argument" (see below section how to collect it),
+        # find patterns like pass=.. or password=..
+        # and replace the value by asterisks
+        self.do_cmd_output_sub(
+            "command --with argument",
+            r"pass([^\s=]*)=\S+",
+            r"pass\1=********"
+        )
+```
+
+Obfuscating SSL certificates spanned on multiple lines can be done via `do_cmd_private_sub` method.
+
 ## I want to run a program too
 
 If you wish to collect the output of a program as part of your collection process call the `add_cmd_output` method:
