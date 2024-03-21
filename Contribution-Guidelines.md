@@ -15,7 +15,7 @@
     + sos uses **spaces** for indentation with a tab-width of 4.
 
 + [Sphinx style](https://sphinx-rtd-tutorial.readthedocs.io/en/latest/docstrings.html) is **recommended** when writing docstrings, though this is not a hard requirement as long as the docstring content is clear and easily understandable.
-+ f-strings are **recommended** for all string interpolation instead of `format()` or legacy string substitution approaches.
++ f-strings are **required** for all string interpolation instead of `format()` or legacy string substitution approaches.
 
 ## Submitting Pull requests:
 
