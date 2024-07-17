@@ -25,7 +25,7 @@ sed -i "/%changelog/a * ${logdate} ${gituser} = ${newvers}\n- New upstream relea
 # when dch from devscripts package is present:
 DEBEMAIL="${gituser}" dch -v ${newvers} --distribution ${ubuntudistro} "New upstream release" 
 # .. otherwise:
-debdate=$(TZ=UTC date "+%a, %d %b %Y %H:%M:%S +0000")
+debdate=$(date -R -u)
 
 ed -s debian/changelog << EOF
 0 i
