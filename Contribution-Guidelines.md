@@ -98,7 +98,7 @@ A header must be included in any new python source files that may be added to th
 #
 # This copyrighted material is made available to anyone wishing to use,
 # modify, copy, or redistribute it subject to the terms and conditions of
-# version 2 of the GNU General Public License.
+# version 2 or later of the GNU General Public License.
 #
 # See the LICENSE file in the source distribution for further information.
 ``` 
