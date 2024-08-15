@@ -98,12 +98,14 @@ A header must be included in any new python source files that may be added to th
 #
 # This copyrighted material is made available to anyone wishing to use,
 # modify, copy, or redistribute it subject to the terms and conditions of
-# version 2 or later of the GNU General Public License.
+# version 2 of the GNU General Public License.
 #
 # See the LICENSE file in the source distribution for further information.
 ``` 
 
 Like many open source projects, sos is distributed under the GPL. This can generally be understood to be a "[copyleft](https://en.wikipedia.org/wiki/Copyleft)" license. That being said, contributors will notice that (nearly) every source file within the project has a copyright line included with the license header.
+
+**NOTE**: the project is licensed under GPLv2 "only". Previous to sos-4.8.0 there was some ambiguity in this, with some source files implying "or later", e.g. GPLv3. We have since clarified this (see #3705) and the entire project is meant to be GPLv2 only.
 
 Going into depth about why this is the case is beyond the scope of this article, but suffice to say it is a requirement that any new source file contributed to the project that is included in packaged releases (in short, anything in the `bin/` or `sos/` directories) have a copyright line above the license header.
 
