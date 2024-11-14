@@ -1,6 +1,6 @@
 ## Code Requirements and Style Guidelines
 
-+ **python-3.6** is the minimum python version target for sos. All code contributions **must** function on this version.
++ **python-3.8** is the minimum python version target for sos. All code contributions **must** function on this version.
     + This is due to downstream requirements for distributions that ship sos. We do not break supported downstreams.
 
 + Code contributions **must** adhere to PEP8 style guidelines. The `flake8` linter is used to ensure this compliance.
