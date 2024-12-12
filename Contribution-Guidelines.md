@@ -121,6 +121,6 @@ The company assignment is optional and is determined by the individual making th
 
 ## Maintainers
 
-The sos team follows a 2 person review process. When a pull request comes in it will be assigned reviewers from the sosreport team. Both reviewers must approve the pull request before a merge can take place.
+The sos team follows a 2 person review process. When a pull request comes in it will be assigned reviewers from the sosreport team. Both reviewers must approve the pull request before a merge can take place. The exception for this is for PRs coming from a member of the maintainer's team, in which case only 1 approval is needed as the committing maintainer has an implicit approval, unless that maintainer specifically asks for 2 approvals before merge on a given PR.
 
-The previous usage of the labels **Needs Second ACK** and **ACK ready for merge** will be deprecated in favor of using GitHub's builtin review functionality. The additional labels such as **Needs DCO** will continue to be used to provide additional context to the pull requests.
+After the first review, the reviewing maintainer should add the **Needs second ACK** label for visibility, assuming they grant a review approval. Otherwise, the reviewing maintainer should add the appropriate label(s) to signify changes or further review being needed.
