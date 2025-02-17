@@ -22,7 +22,7 @@ sed -i "s/Version: ${oldvers}/Version: ${newvers}/1" sos.spec
 sed -i "/%changelog/a * ${logdate} ${gituser} = ${newvers}\n- New upstream release\n" sos.spec
 
 # when dch from devscripts package is present:
-DEBEMAIL="${gituser}" dch -v ${newvers} --distribution ${ubuntudistro} "New upstream release" 
+DEBEMAIL="${gituser}" dch -v ${newvers} --distribution unstable "New upstream release" 
 # .. otherwise:
 debdate=$(date -R -u)
 
