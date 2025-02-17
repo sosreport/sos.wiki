@@ -46,6 +46,18 @@ Types of information currently obfuscated by clean incldues:
  * Usernames
  * User-provided keywords
 
+## Upload
+`sos upload` allows you to upload the sos or any file to an upload server using
+a specified target.
+
+There are 2 vendor targets, specifically RedHat and Canonical as `redhat` and
+`canonical` respectively, that would allow you to upload files to their servers.
+
+Alternatively there are generic targets for the following protocols:
+ * https
+ * ftp
+ * sftp
+ * s3
 
 # For Users
 
