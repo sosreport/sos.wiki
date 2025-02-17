@@ -12,7 +12,6 @@ newvers=4.6.2  # populate accordingly
 oldvers=$(grep ^version docs/conf.py | cut -d\' -f2)
 logdate=$(date "+%a %b %d %Y")
 gituser="$(git config --get user.name) <$(git config --get user.email)>"
-ubuntudistro=$(grep -m1 UBUNTU_DEB_IMAGE_NAME .cirrus.yml | cut -d'-' -f4)
 
 sed -i "s/version = '${oldvers}'/version = '${newvers}'/1" docs/conf.py
 sed -i "s/release = '${oldvers}'/release = '${newvers}'/1" docs/conf.py
@@ -29,7 +28,7 @@ debdate=$(date -R -u)
 
 ed -s debian/changelog << EOF
 0 i
-sosreport (${newvers}) ${ubuntudistro}; urgency=medium
+sos (${newvers}) unstable; urgency=medium
 
   * New upstream release
 

@@ -2,18 +2,18 @@ Plugins can define command line options that allow the user to modify the plugin
 
 ## Running a plugin with options
 
-To run sosreport and pass an option to a plugin use the `-k`, or `--plugin-option` switches:
+To run sos report and pass an option to a plugin use the `-k`, or `--plugin-option` switches:
 
 ```
-# sosreport -kxfs.logprint
-```
-
-```
-# sosreport --plugin-option filesys.lsof
+# sos report -kxfs.logprint
 ```
 
 ```
-# sosreport -kfilesys.lsof,filesys.dumpe2fs
+# sos report --plugin-option filesys.lsof
+```
+
+```
+# sos report -kfilesys.lsof,filesys.dumpe2fs
 ```
 
 ## Adding an option to a plugin

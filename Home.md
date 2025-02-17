@@ -118,7 +118,7 @@ No changes will be made to system configuration.
 
 Creating compressed archive...
 
-Your sosreport has been generated and saved in:
+Your sos report has been generated and saved in:
 	/var/tmp/sosreport-terra-2020-12-09-curocll.tar.xz
 
  Size	28.26MiB
@@ -237,4 +237,4 @@ A more detailed review can be done by looking at `sos_reports/manifest.json` whi
 ## Stay in touch
 
 + Our mailing list: http://www.redhat.com/mailman/listinfo/sos-devel
-+ Also IRC: irc.freenode.net/#sosreport
++ Also IRC: irc.libera.chat/#sos
