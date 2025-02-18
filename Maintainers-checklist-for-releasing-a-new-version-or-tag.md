@@ -32,7 +32,7 @@ sos (${newvers}) unstable; urgency=medium
 
   * New upstream release
 
- -- ${gituser} ${debdate}
+ -- ${gituser}  ${debdate}
 
 .
 w
