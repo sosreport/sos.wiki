@@ -239,7 +239,7 @@ Note that for any contributions for such "manual" collections, the `collect()` m
 
 ## Dependencies
 
-You can inform sos that your plugin should only run when certain conditions are met. The default behavior checks for the presence of files or packages specified in the plugin class. More complex checks can be implemented by overriding the `check_enabled` method of the base `Plugin` class. 
+You can inform sos that your plugin should only run when certain conditions are met. The default behavior checks for the presence of files or packages specified in the plugin class. More complex checks can be implemented by overriding the `check_enabled` method of the base `Plugin` class.
 
 ```python
 from sos.report.plugins import Plugin, IndependentPlugin
@@ -253,6 +253,8 @@ class Processor(Plugin, IndependentPlugin):
 ```
 
 **Note**: if you use a tuple for `files` or `packages` be sure that you place the trailing comma in the case of a 1-tuple. `('some string')` does *not* create a 1-tuple, but `('some string',)` does.
+
+Apart of `files` and `packages`, a plugin can be enabled also by `commands` ("is either of the commands executable?"), `kernel_mods` ("is either kernel module loaded?"), `services` ("does either of services exist?"), `containers` or `architecture`.
 
 Be aware that if *any* of the files or packages are found then the plugin will attempt to run. If you need to ensure that multiple files are in place or multiple packages are in place then you will want to implement your own `check_enabled` method.
 
