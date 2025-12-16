@@ -47,5 +47,6 @@ git add docs/conf.py sos/__init__.py sos.spec debian/changelog
   - Choose a tag *without* `sos-` prefix, i.e. just like 4.6.1 and not sos-4.6.1
   - Release title = `sos-<tag>` (i.e. `sos-4.6.1`)
   - for the release text, follow structure from e.g. https://github.com/sosreport/sos/releases/tag/4.6.0
+    - ideally, insert there the "New Contributors" section from pregenerated release note text.
 
 * announce it with the same text on the [sos-devel](https://www.redhat.com/mailman/listinfo/sos-devel) mailing list
