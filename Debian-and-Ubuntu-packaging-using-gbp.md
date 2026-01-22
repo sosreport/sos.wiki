@@ -2,8 +2,8 @@ Debian packaging for sosreport is done using the
 [gbp buildpackage](https://manpages.debian.org/testing/git-buildpackage/gbp-buildpackage.1.en.html) tool that
 facilitate the management of the build, patches, pristine-tar, and upstream changes.
 
-1. [Debian: Packaging a new release](#packaging_a_new_release)
-1. [Debian: Backport process](#debian_backport_process)
+1. [Debian: Packaging a new release](#packaging-a-new-release)
+1. [Debian: Backport process](#debian-backport-process)
 
 # Packaging a new release
 
