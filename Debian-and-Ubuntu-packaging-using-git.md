@@ -4,6 +4,7 @@ facilitate the management of the build, patches, pristine-tar, and upstream chan
 
 1. [Debian: Packaging a new release](#packaging-a-new-release)
 1. [Debian: Backport process](#debian-backport-process)
+1. [Debian: Sponsorship Differences](#sponsorship-differences)
 
 # Packaging a new release
 
