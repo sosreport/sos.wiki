@@ -69,8 +69,30 @@ Drop patches already applied in new release.
 ```
 We may want to add extra description of any other information that may be relevant
 
-Then we use `dch -i -r unstable`, this will open a new 
+Then we use `dch -i -r unstable`, this will open a new interactive editor for the new changelog entry. A few things will need to be amended
 
+1. The version, this will typically be the upstream version then appeneded with -1, for example 4.10.2-1
+1. The series, in most cases this will be unstable
+1. The priority is always medium in 95% of the cases
+1. Then add the items in the changelog. Now this is what is changed in the debian package, not the source code. You will add a bullet point for upstream new version, but that should suffice.
+1. The email of the person making the upload. This needs to be the same email that was used for the GPG key signing and uploaded to mentors
+1. Finally, the date, this is preceded with 2 spaces, and the date itself. The format of this can easily be taken from the `date -R` command
+1. We save the file, and the changelog would be updated.
+
+We now add the `debian/changelog` to git, and add a new commit, and then we can prep for upload to mentors.
+
+```
+git add debian/changlog
+git commit -m "Add changelog for 4.10.2-1"
+git push origin
+```
+
+Now we build the package and upload to mentors or debian directly
+
+```
+git-buildpackage -S -d
+dput ftp-master ../sos_4.10.2-1_source.changes
+```
 
 # Debian Backport Process
 
@@ -147,7 +169,7 @@ git-buildpacage -S -d -v4.10.1-1~bpo13+1
 dput ftp-master ../sos_4.10.2-1~bpo13+1_source.changes
 ```
 
-## sponsorship differences
+# sponsorship differences
 
 If you are going to request sponsorship, then you will need to upload to mentors instead, and you would replace ftp-master with mentors. You will need to create an account on mentors.debian.net if you have not got one already, and then add your GPG key that would be used for signing your package.
 
