@@ -45,7 +45,7 @@ git checkout debian/latest
 
 Now we import the latest from upstream, we need to replace the `<upstream-tag>` with the version you want to download from the upstream source.
 ```
-gbp import-orig --uscan --upstream-vcs-tag=<upstream-tag>
+gbp import-orig --uscan --merge-mode=replace --upstream-vcs-tag=<upstream-tag>
 ```
 This command will do multiple things
 1. Download the tarball from upstream
