@@ -3,8 +3,8 @@ Debian packaging for sosreport is done using the
 facilitate the management of the build, patches, pristine-tar, and upstream changes.
 
 1. [Debian: Packaging a new release](#packaging-a-new-release)
-1. [Debian: Backport process](#debian-backport-process)
-1. [Debian: Sponsorship Differences](#sponsorship-differences)
+2. [Debian: Backport process](#debian-backport-process)
+3. [Debian: Sponsorship Differences](#sponsorship-differences)
 
 # Packaging a new release
 
@@ -23,7 +23,7 @@ git checkout debian/latest
 Now we need to add the upstream repo
 
 ```
-git remote add upstream https://github.com/sosreport/sos
+git remote add upstream-git https://github.com/sosreport/sos
 ```
 
 We fetch the latest code from upstream
@@ -43,16 +43,22 @@ Grab the latest debian package we have
 git checkout debian/latest
 ```
 
-Now we import the latest from upstream, we need to replace the `<upstream-tag>` with the version you want to download from the upstream source.
+We now need to import the latest from upstream, this can be done by creating an archive of the release that we want to package. The example below uses version 4.10.2
+
 ```
-gbp import-orig --uscan --merge-mode=replace --upstream-vcs-tag=<upstream-tag>
+VERSION=4.10.2
+git archive --format=tar.gz --prefix=sos-${VERSION}/ -o ../sos_${VERSION}.orig.tar.gz ${VERSION}
+```
+
+Now we import the tarball.
+```
+gbp import-orig ../sos-${VERSION}.orig.tar.gz -u ${VERSION}
 ```
 This command will do multiple things
-1. Download the tarball from upstream
-2. Upload the contents and the changes to the `upstream` branch
-3. Create a new tag for this, and would be `upstream/<upstream-tag>`
-4. It will create a new commit into the `pristine-tar` branch that allows a person in the future to grab the same tarball that is being used here for potential uploads
-5. Will update the `debian/latest` branch from the `upstream` branch
+1. Upload the contents and the changes to the `upstream` branch
+2. Create a new tag for this, and would be `upstream/<upstream-tag>`
+3. It will create a new commit into the `pristine-tar` branch that allows a person in the future to grab the same tarball that is being used here for potential uploads
+4. Will update the `debian/latest` branch from the `upstream` branch
 
 Only if we have patches
 
@@ -73,12 +79,12 @@ We may want to add extra description of any other information that may be releva
 Then we use `dch -i -r unstable`, this will open a new interactive editor for the new changelog entry. A few things will need to be amended
 
 1. The version, this will typically be the upstream version then appeneded with -1, for example 4.10.2-1
-1. The series, in most cases this will be unstable
-1. The priority is always medium in 95% of the cases
-1. Then add the items in the changelog. Now this is what is changed in the debian package, not the source code. You will add a bullet point for upstream new version, but that should suffice.
-1. The email of the person making the upload. This needs to be the same email that was used for the GPG key signing and uploaded to mentors
-1. Finally, the date, this is preceded with 2 spaces, and the date itself. The format of this can easily be taken from the `date -R` command
-1. We save the file, and the changelog would be updated.
+2. The series, in most cases this will be unstable
+3. The priority is always medium in 95% of the cases
+4. Then add the items in the changelog. Now this is what is changed in the debian package, not the source code. You will add a bullet point for upstream new version, but that should suffice.
+5. The email of the person making the upload. This needs to be the same email that was used for the GPG key signing and uploaded to mentors
+6. Finally, the date, this is preceded with 2 spaces, and the date itself. The format of this can easily be taken from the `date -R` command
+7. We save the file, and the changelog would be updated.
 
 We now add the `debian/changelog` to git, and add a new commit, and then we can prep for upload to mentors.
 
