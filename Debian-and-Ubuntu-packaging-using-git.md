@@ -29,7 +29,7 @@ git remote add upstream-git https://github.com/sosreport/sos
 We fetch the latest code from upstream
 
 ```
-git fetch upstream
+git fetch upstream-git
 ```
 
 Now we want create the patch queue (we can skip this, if we have no patches)
