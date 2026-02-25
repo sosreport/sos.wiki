@@ -49,4 +49,4 @@ git add docs/conf.py sos/__init__.py sos.spec debian/changelog
   - for the release text, follow structure from e.g. https://github.com/sosreport/sos/releases/tag/4.6.0
     - ideally, insert there the "New Contributors" section from pregenerated release note text.
 
-* announce it with the same text on the [sos-devel](https://www.redhat.com/mailman/listinfo/sos-devel) mailing list
+  - ensure you dont copy&paste the mention of sos-devel mailing list (see https://github.com/orgs/sosreport/discussions/4147)
