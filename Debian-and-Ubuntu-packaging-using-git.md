@@ -14,10 +14,12 @@ git clone ssh://git@salsa.debian.org/sosreport-team/sosreport
 cd sosreport
 ```
 
-Now checkout the backports branch, and merge the latest code into it
+Now checkout all the branches, and we'll merge the latest code into it
 
 ```
-git checkout debian/latest
+git checkout --track origin/upstream
+git checkout --track origin/pristine-tar
+git checkout --track origin/debian/latest
 ```
 
 Now we need to add the upstream repo
@@ -78,7 +80,7 @@ We may want to add extra description of any other information that may be releva
 
 Then we use `dch -i -r unstable`, this will open a new interactive editor for the new changelog entry. A few things will need to be amended
 
-1. The version, this will typically be the upstream version then appeneded with -1, for example 4.10.2-1
+1. The version, this will typically be the upstream version then appended with -1, for example 4.10.2-1
 2. The series, in most cases this will be unstable
 3. The priority is always medium in 95% of the cases
 4. Then add the items in the changelog. Now this is what is changed in the debian package, not the source code. You will add a bullet point for upstream new version, but that should suffice.
@@ -89,7 +91,7 @@ Then we use `dch -i -r unstable`, this will open a new interactive editor for th
 We now add the `debian/changelog` to git, and add a new commit, and then we can prep for upload to mentors.
 
 ```
-git add debian/changlog
+git add debian/changelog
 git commit -m "Add changelog for 4.10.2-1"
 git push origin
 ```
@@ -104,6 +106,7 @@ dput ftp-master ../sos_4.10.2-1_source.changes
 # Debian Backport Process
 
 First clone the repo and move into the directory
+
 ```
 git clone ssh://git@salsa.debian.org/sosreport-team/sosreport
 cd sosreport
@@ -158,6 +161,7 @@ git commit -m "d/changelog: backport from 4.10.2-1"
 ```
 
 Now we need to tag it
+
 ```
 git tag debian/4.10.2-1_bpo13+1
 ```
