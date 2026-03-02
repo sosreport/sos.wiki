@@ -19,7 +19,7 @@ Now checkout all the branches, and we'll merge the latest code into it
 ```
 git checkout --track origin/upstream
 git checkout --track origin/pristine-tar
-git checkout --track origin/debian/latest
+git checkout debian/latest
 ```
 
 Now we need to add the upstream repo
