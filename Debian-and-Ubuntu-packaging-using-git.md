@@ -78,14 +78,21 @@ Drop patches already applied in new release.
 ```
 We may want to add extra description of any other information that may be relevant
 
-Then we use `dch -i -r unstable`, this will open a new interactive editor for the new changelog entry. A few things will need to be amended
+Then we run the following commands to start editing the changelog in an interactive session. The command below will ensure that you will need to only change the changelog items, and will automate some of the bits.
 
-1. The version, this will typically be the upstream version then appended with -1, for example 4.10.2-1
-2. The series, in most cases this will be unstable
-3. The priority is always medium in 95% of the cases
+```
+export DEBEMAIL="John Doe <john.doe@example.com>"
+dch -v ${VERSION}-1 --distribution unstable
+```
+
+A few things will need to be amended
+
+1. The version, this will typically be the upstream version then appended with -1, for example 4.10.2-1 (automated)
+2. The series, in most cases this will be unstable (automated)
+3. The priority is always medium in 95% of the cases (automated)
 4. Then add the items in the changelog. Now this is what is changed in the debian package, not the source code. You will add a bullet point for upstream new version, but that should suffice.
-5. The email of the person making the upload. This needs to be the same email that was used for the GPG key signing and uploaded to mentors
-6. Finally, the date, this is preceded with 2 spaces, and the date itself. The format of this can easily be taken from the `date -R` command
+5. The email of the person making the upload. This needs to be the same email that was used for the GPG key signing and uploaded to mentors (automated)
+6. Finally, the date, this is preceded with 2 spaces, and the date itself. The format of this can easily be taken from the `date -R` command (automated)
 7. We save the file, and the changelog would be updated.
 
 We now add the `debian/changelog` to git, and add a new commit, and then we can prep for upload to mentors.
