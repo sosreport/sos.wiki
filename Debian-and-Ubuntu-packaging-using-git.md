@@ -4,7 +4,7 @@ facilitate the management of the build, patches, pristine-tar, and upstream chan
 
 1. [Debian: Packaging a new release](#packaging-a-new-release)
 2. [Debian: Backport process](#debian-backport-process)
-3. [Debian: Sponsorship Differences](#sponsorship-differences)
+3. [Debian: Sponsorship](#sponsorship-for-debian-packages)
 
 # Packaging a new release
 
@@ -122,7 +122,7 @@ cd sosreport
 Now checkout the backports branch, and merge the latest code into it. The following command will specifically look at `trixie-backport`, but a similar concept can be applied for any other backports
 
 ```
-git checkout debian/trixie-backport
+git checkout debian/trixie-backports
 git merge debian/latest
 ```
 
@@ -158,10 +158,10 @@ git commit --no-edit
 Now, we need to add the new changelog entry, the simplest way to do this is by running the command below
 
 ```
-dch --bpo
+dch --bpo --distribution trixie-backports
 ```
 
-This should open the editor to make any changes. In most cases no changes would be needed. Just remove the extra bullet point, save and commit the change; something on the lines of
+This should open the editor to make any changes. In most cases no changes would be needed, you may need to change the version slightly, and the changlog item. Just remove the extra bullet point, save and commit the change; something on the lines of
 
 ```
 git commit -m "d/changelog: backport from 4.10.2-1"
@@ -176,7 +176,7 @@ git tag debian/4.10.2-1_bpo13+1
 Push the branch and tag to the repo
 
 ```
-git push origin debian/trixie-backport
+git push origin debian/trixie-backports
 git push origin debian/4.10.2-1_bpo13+1
 ```
 
@@ -187,9 +187,9 @@ git-buildpacage -S -d -v4.10.1-1~bpo13+1
 dput ftp-master ../sos_4.10.2-1~bpo13+1_source.changes
 ```
 
-# sponsorship differences
+# Sponsorship for Debian packages
 
-If you are going to request sponsorship, then you will need to upload to mentors instead, and you would replace ftp-master with mentors. You will need to create an account on mentors.debian.net if you have not got one already, and then add your GPG key that would be used for signing your package.
+If you are going to request sponsorship, then you will need to upload to [mentors](https://mentors.debian.net/) instead, and you would replace ftp-master with mentors. You will need to create an account on mentors.debian.net if you have not got one already, and then add your GPG key that would be used for signing your package.
 
 Once the upload to mentors is done, you should be able to submit a request for sponsorship (RFS). A template for this will be available at https://mentors.debian.net/sponsors/rfs-howto/sos/ (This link will only be available when the upload is done). We then submit this to the following mailing lists
 * to: submit@bugs.debian.org
