@@ -183,7 +183,7 @@ git push origin debian/4.10.2-1_bpo13+1
 Finally, we can build the source, and push to debian. Noting, that we have added an extra -v flag to designate the previous version that was uploaded to backports.
 
 ```
-git-buildpacage -S -d -v4.10.1-1~bpo13+1
+git-buildpacage -S -d -v4.10.2-1~bpo13+1
 dput ftp-master ../sos_4.10.2-1~bpo13+1_source.changes
 ```
 
