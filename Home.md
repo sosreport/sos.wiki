@@ -248,5 +248,4 @@ A more detailed review can be done by looking at `sos_reports/manifest.json` whi
 
 ## Stay in touch
 
-+ Our mailing list: http://www.redhat.com/mailman/listinfo/sos-devel
 + Also IRC: irc.libera.chat/#sos
