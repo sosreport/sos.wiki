@@ -106,7 +106,7 @@ git push origin
 Now we build the package and upload to mentors or debian directly
 
 ```
-git-buildpackage -S -d
+gbp buildpackage -S -d
 dput ftp-master ../sos_4.10.2-1_source.changes
 ```
 
@@ -183,7 +183,7 @@ git push origin debian/4.10.2-1_bpo13+1
 Finally, we can build the source, and push to debian. Noting, that we have added an extra -v flag to designate the previous version that was uploaded to backports.
 
 ```
-git-buildpacage -S -d -v4.10.2-1~bpo13+1
+gbp buildpackage -S -d -v4.10.2-1~bpo13+1
 dput ftp-master ../sos_4.10.2-1~bpo13+1_source.changes
 ```
 
