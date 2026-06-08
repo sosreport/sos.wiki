@@ -110,6 +110,18 @@ gbp buildpackage -S -d
 dput ftp-master ../sos_4.10.2-1_source.changes
 ```
 
+Finally, we want to create a tag for this release
+
+```
+git tag debian/4.10.2-1
+```
+
+If you have merge rights, then we can push the tag
+
+```
+git push origin debian/4.10.2-1
+```
+
 # Debian Backport Process
 
 First clone the repo and move into the directory
@@ -119,11 +131,11 @@ git clone ssh://git@salsa.debian.org/sosreport-team/sosreport
 cd sosreport
 ```
 
-Now checkout the backports branch, and merge the latest code into it. The following command will specifically look at `trixie-backport`, but a similar concept can be applied for any other backports
+Now checkout the backports branch, and merge the latest code into it. This will typically the tag that was created in the stable release in the main release to `unstable`. Based on the example above, the tag to merge from would be `debian/4.10.2-1`. The following command will specifically look at `trixie-backport`, but a similar concept can be applied for any other backports
 
 ```
 git checkout debian/trixie-backports
-git merge debian/latest
+git merge debian/4.10.2-1
 ```
 
 Resolve the merge conflicts, This usually means that the version from the new version is on top of the previous backport, so in example below is the top of `debian/changelog` from `debian/trixie-backports` branch when the merge was fixed
