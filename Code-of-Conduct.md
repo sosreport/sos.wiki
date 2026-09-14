@@ -1,1 +1,1 @@
-All forms of douchebaggery are forbidden by order of The Management.
+Moved to https://sos.readthedocs.io/en/main/user_docs/code_of_conduct.html
